@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portifoliojv.vercel.app/sitemap-index.xml
