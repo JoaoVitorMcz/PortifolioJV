@@ -1,6 +1,8 @@
 ---
 // Layout mínimo. SEO completo e Open Graph chegam na #7.
+import { Font } from "astro:assets";
 import { htmlLang } from "../i18n/ui";
+import "../styles/tokens.css";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 interface Props {
@@ -23,6 +25,9 @@ const { title = t("site.title"), description = t("site.description") } =
 		<meta name="description" content={description} />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
+		<Font cssVariable="--font-jost" preload />
+		<Font cssVariable="--font-archivo" preload={[{ style: "normal" }]} />
+		<Font cssVariable="--font-plex-mono" />
 	</head>
 	<body>
 		<slot />
