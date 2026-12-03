@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
+	<title>JV</title>
+	<rect width="32" height="32" rx="4" fill="#0A0F14"/>
+	<polygon points="8,3 31,5 25,29 1,27" fill="#4FC3F7"/>
+	<g transform="translate(4 0) skewX(-12)" fill="none" stroke="#0A0F14" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter">
+		<path d="M12 9 V18.5 Q12 23 7.5 23 H6"/>
+		<path d="M17 9 L21 22.5 L25 9"/>
+	</g>
+</svg>
