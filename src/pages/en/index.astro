@@ -1,0 +1,13 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const t = useTranslations("en");
+---
+
+<BaseLayout>
+	<main>
+		<h1>João Vitor Menezes Cortez</h1>
+		<p>{t("home.placeholder")}</p>
+	</main>
+</BaseLayout>
