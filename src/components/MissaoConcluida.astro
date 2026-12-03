@@ -1,0 +1,132 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+	missao: CollectionEntry<"missoes">;
+	numero: number;
+	lang: Lang;
+	/** A missão principal ganha o bloco azul. */
+	destaque?: boolean;
+}
+
+const { missao, numero, lang, destaque = false } = Astro.props;
+const { titulo, resumo, resultado, stack, repo } = missao.data;
+const t = useTranslations(lang);
+const id = `missao-${missao.id}`;
+---
+
+<article class:list={["missao", { destaque }]} aria-labelledby={id}>
+	<span class="numero" aria-hidden="true">{String(numero).padStart(2, "0")}</span>
+	<div class="corpo">
+		<h3 id={id}>{titulo}</h3>
+		<p class="resumo">{resumo}</p>
+		{
+			resultado && (
+				<p class="resultado">
+					<span class="label">{t("missoes.result")}</span> {resultado}
+				</p>
+			)
+		}
+		<ul class="stack" aria-label={t("missoes.stack")}>
+			{stack.map((item) => <li>{item}</li>)}
+		</ul>
+	</div>
+	<a class="repo" href={repo}>
+		{t("missoes.repo")}<span class="visually-hidden">: {titulo}</span>
+	</a>
+</article>
+
+<style>
+	.missao {
+		display: grid;
+		gap: var(--space-3) var(--space-5);
+		padding: var(--space-4) var(--space-4) var(--space-5);
+		background: var(--color-surface);
+	}
+
+	@media (min-width: 48rem) {
+		.missao {
+			grid-template-columns: auto 1fr auto;
+			align-items: center;
+			padding: var(--space-5);
+		}
+	}
+
+	.numero {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 900;
+		font-size: var(--text-2xl);
+		line-height: 1;
+		color: var(--color-accent);
+	}
+
+	.corpo {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		min-width: 0;
+	}
+
+	h3 {
+		text-transform: uppercase;
+	}
+
+	.resumo,
+	.resultado {
+		max-width: 60ch;
+	}
+
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1) var(--space-3);
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		color: var(--color-text-muted);
+	}
+
+	.repo {
+		justify-self: start;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 800;
+		text-transform: uppercase;
+		color: var(--color-accent);
+		text-underline-offset: 0.2em;
+	}
+
+	.repo:hover,
+	.repo:focus-visible,
+	.repo:active {
+		color: var(--color-white);
+	}
+
+	/* Destaque: texto sempre escuro sobre o azul-céu. */
+	.destaque {
+		background: var(--color-sky);
+		color: var(--color-on-sky);
+	}
+
+	.destaque .numero,
+	.destaque .label,
+	.destaque .stack,
+	.destaque .repo {
+		color: var(--color-on-sky);
+	}
+
+	.destaque .repo:hover,
+	.destaque .repo:focus-visible,
+	.destaque .repo:active {
+		background: var(--color-on-sky);
+		color: var(--color-sky);
+	}
+
+	.destaque :focus-visible {
+		outline-color: var(--color-on-sky);
+	}
+</style>

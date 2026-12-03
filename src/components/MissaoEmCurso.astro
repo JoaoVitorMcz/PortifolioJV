@@ -1,0 +1,105 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+	missao: CollectionEntry<"missoes">;
+	lang: Lang;
+}
+
+const { missao, lang } = Astro.props;
+const { titulo, resumo, stack, repo, etapas } = missao.data;
+const t = useTranslations(lang);
+const id = `missao-${missao.id}`;
+---
+
+<article class="missao" aria-labelledby={id}>
+	<p class="label tag">{t("missoes.activeTag")}</p>
+	<h3 id={id}>{titulo}</h3>
+	<p>{resumo}</p>
+	{
+		etapas && (
+			<dl class="etapas">
+				<div>
+					<dt class="label">{t("etapas.feito")}</dt>
+					<dd>{etapas.feito}</dd>
+				</div>
+				<div>
+					<dt class="label">{t("etapas.agora")}</dt>
+					<dd>{etapas.agora}</dd>
+				</div>
+				<div>
+					<dt class="label">{t("etapas.proximo")}</dt>
+					<dd>{etapas.proximo}</dd>
+				</div>
+			</dl>
+		)
+	}
+	<ul class="stack" aria-label={t("missoes.stack")}>
+		{stack.map((item) => <li>{item}</li>)}
+	</ul>
+	<a class="repo" href={repo}>
+		{t("missoes.repo")}<span class="visually-hidden">: {titulo}</span>
+	</a>
+</article>
+
+<style>
+	.missao {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		height: 100%;
+		padding: var(--space-4);
+		border: 1px solid var(--color-line);
+		border-left: 3px solid var(--color-sky);
+	}
+
+	.tag {
+		color: var(--color-accent);
+	}
+
+	h3 {
+		font-size: var(--text-lg);
+		text-transform: uppercase;
+	}
+
+	.etapas {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.etapas div {
+		display: grid;
+		grid-template-columns: 5.5rem 1fr;
+		gap: var(--space-3);
+		align-items: baseline;
+	}
+
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1) var(--space-3);
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		color: var(--color-text-muted);
+	}
+
+	.repo {
+		margin-top: auto;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 800;
+		text-transform: uppercase;
+		color: var(--color-accent);
+		text-underline-offset: 0.2em;
+	}
+
+	.repo:hover,
+	.repo:focus-visible,
+	.repo:active {
+		color: var(--color-white);
+	}
+</style>
