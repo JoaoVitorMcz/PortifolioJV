@@ -17,6 +17,8 @@ interface Props {
 	noindex?: boolean;
 	/** Dados estruturados (JSON-LD) da página. */
 	jsonLd?: Record<string, unknown>;
+	/** A página existe nos dois idiomas? Se não, não anuncia `hreflang`. */
+	translated?: boolean;
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -26,6 +28,7 @@ const {
 	description = t("site.description"),
 	noindex = false,
 	jsonLd,
+	translated = true,
 } = Astro.props;
 
 const site = Astro.site;
@@ -52,11 +55,15 @@ const xDefault = new URL(
 		{noindex && <meta name="robots" content="noindex, nofollow" />}
 		<link rel="canonical" href={canonical} />
 		{
-			alternates.map(({ hreflang, href }) => (
-				<link rel="alternate" hreflang={hreflang} href={href} />
-			))
+			translated && (
+				<>
+					{alternates.map(({ hreflang, href }) => (
+						<link rel="alternate" hreflang={hreflang} href={href} />
+					))}
+					<link rel="alternate" hreflang="x-default" href={xDefault} />
+				</>
+			)
 		}
-		<link rel="alternate" hreflang="x-default" href={xDefault} />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="theme-color" content="#0A0F14" />

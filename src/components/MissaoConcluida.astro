@@ -33,9 +33,14 @@ const id = `missao-${missao.id}`;
 			{stack.map((item) => <li>{item}</li>)}
 		</ul>
 	</div>
-	<a class="repo" href={repo}>
-		{t("missoes.repo")}<span class="visually-hidden">: {titulo}</span>
-	</a>
+	<div class="links">
+		<a class="ver" href={`/missoes/${missao.id}/`}>
+			{t("missao.see")}<span class="visually-hidden">: {titulo}</span>
+		</a>
+		<a class="repo" href={repo}>
+			{t("missoes.repo")}<span class="visually-hidden">: {titulo}</span>
+		</a>
+	</div>
 </article>
 
 <style>
@@ -90,8 +95,18 @@ const id = `missao-${missao.id}`;
 		color: var(--color-text-muted);
 	}
 
-	.repo {
-		justify-self: start;
+	.links {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-2);
+	}
+
+	.links .ver {
+		font-size: var(--text-lg);
+	}
+
+	.links a {
 		font-family: var(--font-display);
 		font-style: italic;
 		font-weight: 800;
@@ -100,9 +115,9 @@ const id = `missao-${missao.id}`;
 		text-underline-offset: 0.2em;
 	}
 
-	.repo:hover,
-	.repo:focus-visible,
-	.repo:active {
+	.links a:hover,
+	.links a:focus-visible,
+	.links a:active {
 		color: var(--color-white);
 	}
 
@@ -115,13 +130,13 @@ const id = `missao-${missao.id}`;
 	.destaque .numero,
 	.destaque .label,
 	.destaque .stack,
-	.destaque .repo {
+	.destaque .links a {
 		color: var(--color-on-sky);
 	}
 
-	.destaque .repo:hover,
-	.destaque .repo:focus-visible,
-	.destaque .repo:active {
+	.destaque .links a:hover,
+	.destaque .links a:focus-visible,
+	.destaque .links a:active {
 		background: var(--color-on-sky);
 		color: var(--color-sky);
 	}

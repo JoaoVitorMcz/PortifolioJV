@@ -4,8 +4,29 @@ status: concluida
 ordem: 1
 resumo: E-commerce full stack de componentes de PC.
 resultado: Evoluiu de um monólito para uma arquitetura de três microsserviços.
+periodo: "[mês/ano a mês/ano]"
 stack: [TypeScript, Node.js, React, MySQL, Redis, Docker]
 repo: https://github.com/JoaoVitorMcz/pcforge
 ---
 
-[Estudo de caso: chega na #9.]
+## Problema
+
+Projeto acadêmico: uma loja virtual completa, com catálogo, carrinho, pedidos, pagamento e painel administrativo, rodando inteira em containers. [Seu papel no projeto e o que tornava o desafio difícil.]
+
+## Decisões
+
+- **Serviços separados, bancos separados.** A Loja e os Pagamentos são serviços Node.js com Express 5 e TypeScript, cada um com o próprio MySQL 8. Um terceiro serviço, de Notificações, guarda o histórico de eventos em banco isolado.
+- **Eventos pelo Redis.** Os serviços conversam por Redis Pub/Sub. Quando um produto muda, a Loja publica `produto.atualizado.v1` e as instâncias invalidam o cache de produtos no Redis.
+- **Um único ponto de entrada.** O Nginx é o proxy reverso com HTTPS obrigatório e HSTS. Back-end, pagamentos e bancos não expõem portas para o host.
+- **Autorização em três níveis.** Rota pública, usuário autenticado e administrador, com JWT stateless, senhas com bcrypt e um middleware que garante que cada cliente só acesse os próprios dados.
+- **Pagamento integrado.** Checkout Pro do Mercado Pago, com confirmação do pagamento no serviço dedicado.
+- **Rastreio de requisições.** Cada resposta traz o cabeçalho `X-Request-Id` e gera uma linha de log em JSON, sem corpo da requisição nem tokens.
+- **Qualidade no fluxo.** Testes de integração com Jest e Supertest, testes end-to-end com Playwright e CI no GitHub Actions.
+
+## O que deu errado
+
+[Um problema real que aconteceu e como você resolveu.]
+
+## O que aprendi
+
+[O que você leva deste projeto.]

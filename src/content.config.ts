@@ -21,6 +21,8 @@ const missoes = defineCollection({
 			resumo: z.string(),
 			/** Resultado concreto em uma frase. */
 			resultado: z.string().optional(),
+			/** Quando a missão aconteceu, por exemplo "mar/2025 a jun/2025". */
+			periodo: z.string().optional(),
 			stack: z.array(z.string()).min(1),
 			repo: z.url(),
 			etapas: etapas.optional(),
