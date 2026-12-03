@@ -50,7 +50,7 @@ export default defineConfig({
 			filter: (page) => !page.includes("/persona"),
 			i18n: {
 				defaultLocale: "pt",
-				locales: { pt: "pt-BR", en: "en-US" },
+				locales: { pt: "pt-BR", en: "en" },
 			},
 		}),
 	],
