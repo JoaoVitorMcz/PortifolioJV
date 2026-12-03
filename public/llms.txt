@@ -1,0 +1,15 @@
+# João Vitor Menezes Cortez
+
+> Desenvolvedor full stack em TypeScript, Node.js e React, no último ano de Análise e Desenvolvimento de Sistemas (formatura em julho de 2027). Busca estágio ou trainee. Campo Mourão (PR), disponível para Maringá (PR) e vagas remotas.
+
+## Contato
+
+- E-mail: joaovitormcz16@gmail.com
+- GitHub: https://github.com/JoaoVitorMcz
+- LinkedIn: https://www.linkedin.com/in/joaovitormenezescortez
+
+## Projetos
+
+- [PC Forge](https://github.com/JoaoVitorMcz/pcforge): e-commerce full stack de PCs (Node.js, TypeScript, React, MySQL, Redis, Docker), evoluído de monólito para três microsserviços.
+- [Task Manager API](https://github.com/JoaoVitorMcz/task-manager-api): API REST em Java 17 e Spring Boot 3 com PostgreSQL e Docker.
+- [DiskDoctor](https://github.com/JoaoVitorMcz/DiskDoctor) (em andamento): app desktop em Electron, React e TypeScript para análise de armazenamento no Windows.
