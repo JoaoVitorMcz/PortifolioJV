@@ -2,7 +2,7 @@
 
 Instruções para qualquer agente (de qualquer modelo) e para qualquer pessoa que trabalhe neste repositório. Leia inteiro antes de mudar algo.
 
-Especificação completa: https://claude.ai/artifact/Eu2tYpc8cuiKi37xsBcz5k
+Especificação completa (fonte da verdade): [`docs/SPEC.md`](docs/SPEC.md). Se uma decisão mudar, atualize o SPEC no mesmo PR.
 Protótipos visuais (direção D3 e página secreta E2): https://claude.ai/artifact/DuqQSmsRouFqe2AR6y72KD
 
 ## O projeto
