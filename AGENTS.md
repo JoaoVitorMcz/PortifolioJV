@@ -23,6 +23,13 @@ npm run build    # build estático em dist/
 npm run ci       # o mesmo que o CI roda
 ```
 
+## Como o site roda
+
+- **Local:** Node 22 (`.nvmrc`) e `npm run dev`. Sem Docker: não há servidor, banco ou serviço para empacotar.
+- **Produção:** site 100% estático. O `astro build` gera HTML, CSS e o mínimo de JS em `dist/`, e a Vercel serve esses arquivos pela CDN dela.
+- **Deploy:** automático. Cada PR ganha um preview, e o merge na `main` publica em produção.
+- **Dados externos:** só no build (por exemplo, a data do último commit dos projetos via API do GitHub). Nada é buscado no navegador do visitante.
+
 ## Fluxo de trabalho
 
 1. **Toda tarefa tem uma Issue** com um rótulo: `nova função`, `melhoria`, `correção` ou `conteúdo`, e o marco correspondente.
