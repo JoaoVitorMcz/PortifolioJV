@@ -4,7 +4,7 @@ Portfólio de **João Vitor Menezes Cortez**, dev full stack (TypeScript, Node.j
 
 ## Rodando localmente
 
-Requer Node 22 ou mais novo.
+Requer Node 24 ou mais novo.
 
 ```sh
 npm install
