@@ -6,7 +6,7 @@ As regras do projeto estão no `AGENTS.md`, importado acima. Estas notas só com
 
 ### Onde está o contexto
 
-- Especificação (visão, identidade, estrutura, decisões): https://claude.ai/artifact/Eu2tYpc8cuiKi37xsBcz5k
+- Especificação (visão, identidade, estrutura, decisões): `docs/SPEC.md`. Leia antes de trabalhar numa Issue de interface ou conteúdo.
 - Protótipos visuais: https://claude.ai/artifact/DuqQSmsRouFqe2AR6y72KD. A referência do site é a **D3**; a da página secreta é a **E2**. As versões anteriores (A, B, C, D, D2, E) são histórico.
 - O trabalho está organizado em marcos no GitHub. Não confie numa lista fixa aqui: consulte o estado atual.
 
