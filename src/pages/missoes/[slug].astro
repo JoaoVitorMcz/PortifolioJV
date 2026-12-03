@@ -1,0 +1,173 @@
+---
+import { getCollection, render } from "astro:content";
+import { useTranslations } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// Só as missões concluídas têm estudo de caso; as em curso levam ao repositório.
+export async function getStaticPaths() {
+	const missoes = await getCollection(
+		"missoes",
+		(m) => m.data.status === "concluida",
+	);
+	return missoes.map((missao) => ({
+		params: { slug: missao.id },
+		props: { missao },
+	}));
+}
+
+const { missao } = Astro.props;
+const { titulo, resumo, resultado, periodo, stack, repo } = missao.data;
+const { Content } = await render(missao);
+const t = useTranslations("pt");
+---
+
+<BaseLayout
+	title={`${titulo} · ${t("site.title")}`}
+	description={resumo}
+	translated={false}
+>
+	<main id="conteudo" class="wrap estudo">
+		<a class="voltar" href="/#missoes">{t("missao.back")}</a>
+
+		<header class="topo">
+			<p class="label tag">{t("missao.doneTag")}</p>
+			<h1>{titulo}</h1>
+			{resultado && <p class="resultado">{resultado}</p>}
+			<p class="resumo">{resumo}</p>
+		</header>
+
+		<dl class="ficha">
+			{
+				periodo && (
+					<div>
+						<dt class="label">{t("missao.period")}</dt>
+						<dd>{periodo}</dd>
+					</div>
+				)
+			}
+			<div>
+				<dt class="label">{t("missoes.stack")}</dt>
+				<dd>
+					<ul class="stack" role="list">
+						{stack.map((item) => <li>{item}</li>)}
+					</ul>
+				</dd>
+			</div>
+		</dl>
+
+		<div class="prosa">
+			<Content />
+		</div>
+
+		<a class="btn btn-primary repo" href={repo}>{t("missao.repo")}</a>
+	</main>
+</BaseLayout>
+
+<style>
+	.estudo {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
+		padding-block: var(--space-5) var(--space-section);
+		max-width: min(48rem, 100% - 2 * var(--gutter));
+	}
+
+	.voltar {
+		align-self: flex-start;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		text-underline-offset: 0.2em;
+	}
+
+	.voltar::before {
+		content: "← " / "";
+	}
+
+	.topo {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+	}
+
+	.tag {
+		color: var(--color-accent);
+	}
+
+	h1 {
+		padding-inline-start: 0.08em;
+		font-size: var(--text-2xl);
+		text-transform: uppercase;
+	}
+
+	/* O resultado vem primeiro e em destaque: é o que o recrutador lê. */
+	.resultado {
+		padding: var(--space-3) var(--space-4);
+		background: var(--color-sky);
+		color: var(--color-on-sky);
+		font-size: var(--text-lg);
+		font-weight: 700;
+		line-height: 1.4;
+	}
+
+	.resumo {
+		color: var(--color-text-muted);
+	}
+
+	.ficha {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.ficha div {
+		display: grid;
+		grid-template-columns: 6rem 1fr;
+		gap: var(--space-3);
+		align-items: baseline;
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.stack {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1) var(--space-3);
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+	}
+
+	/* Texto longo fica calmo. */
+	.prosa {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		line-height: 1.7;
+	}
+
+	.prosa :global(h2) {
+		margin-top: var(--space-4);
+		font-size: var(--text-xl);
+		text-transform: uppercase;
+	}
+
+	.prosa :global(ul) {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		padding-inline-start: var(--space-4);
+	}
+
+	.prosa :global(strong) {
+		color: var(--color-white);
+	}
+
+	.prosa :global(code) {
+		font-size: 0.9em;
+		color: var(--color-accent);
+	}
+
+	.repo {
+		align-self: flex-start;
+	}
+</style>
