@@ -3,6 +3,7 @@ import { Font } from "astro:assets";
 import { OG_IMAGE } from "../consts";
 import { defaultLang, htmlLang, languages, ogLocale } from "../i18n/ui";
 import "../styles/tokens.css";
+import "../styles/global.css";
 import {
 	getLangFromUrl,
 	getLocalizedPath,
@@ -93,6 +94,7 @@ const xDefault = new URL(
 		<Font cssVariable="--font-plex-mono" />
 	</head>
 	<body>
+		<a class="skip-link" href="#conteudo">{t("a11y.skip")}</a>
 		<slot />
 	</body>
 </html>

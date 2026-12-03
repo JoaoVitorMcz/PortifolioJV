@@ -19,6 +19,19 @@ export function personJsonLd(url: URL, jobTitle: string) {
 	};
 }
 
+/** Currículo em PDF, em public/. TODO(#11): o PDF chega na Issue de conteúdo. */
+export const CV_PATH = "/curriculo-joao-vitor.pdf";
+
+/** Equipamento (stack) por categoria. As chaves são rótulos de `ui.ts`. */
+export const EQUIPAMENTO = [
+	{ categoria: "equip.linguagem", itens: ["TypeScript"] },
+	{ categoria: "equip.backend", itens: ["Node.js", "Express"] },
+	{ categoria: "equip.frontend", itens: ["React"] },
+	{ categoria: "equip.banco", itens: ["PostgreSQL", "MySQL"] },
+	{ categoria: "equip.infra", itens: ["Docker"] },
+	{ categoria: "equip.treino", itens: ["Java 17", "Spring Boot"] },
+] as const;
+
 /** Imagem padrão de Open Graph, em public/. */
 export const OG_IMAGE = {
 	path: "/og.png",

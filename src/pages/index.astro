@@ -1,18 +1,271 @@
 ---
-import { personJsonLd } from "../consts";
+import { getCollection } from "astro:content";
+import Hero from "../components/Hero.astro";
+import MissaoConcluida from "../components/MissaoConcluida.astro";
+import MissaoEmCurso from "../components/MissaoEmCurso.astro";
+import { CV_PATH, EQUIPAMENTO, PERSON, personJsonLd } from "../consts";
 import { useTranslations } from "../i18n/utils";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const t = useTranslations("pt");
+const lang = "pt";
+const t = useTranslations(lang);
 const jsonLd = personJsonLd(
 	new URL(Astro.url.pathname, Astro.site),
 	t("seo.jobTitle"),
 );
+
+const missoes = (await getCollection("missoes")).sort(
+	(a, b) => a.data.ordem - b.data.ordem,
+);
+const concluidas = missoes.filter((m) => m.data.status === "concluida");
+// No máximo duas missões em curso.
+const emCurso = missoes.filter((m) => m.data.status === "em-curso").slice(0, 2);
+
+const contatos = [
+	{
+		label: t("recrutar.email"),
+		value: PERSON.email,
+		href: `mailto:${PERSON.email}`,
+	},
+	{ label: "LinkedIn", value: "joaovitormenezescortez", href: PERSON.linkedin },
+	{ label: "GitHub", value: "JoaoVitorMcz", href: PERSON.github },
+];
 ---
 
 <BaseLayout jsonLd={jsonLd}>
-	<main>
-		<h1>João Vitor Menezes Cortez</h1>
-		<p>{t("home.placeholder")}</p>
+	<Hero lang={lang} />
+
+	<main id="conteudo" tabindex="-1">
+		<section id="missoes" class="section wrap" aria-labelledby="missoes-titulo">
+			<div class="section-head">
+				<p class="label">{t("nav.missoes.common")}</p>
+				<h2 id="missoes-titulo">{t("missoes.done")}</h2>
+			</div>
+			<ol class="concluidas" role="list">
+				{
+					concluidas.map((missao, i) => (
+						<li>
+							<MissaoConcluida
+								missao={missao}
+								numero={i + 1}
+								lang={lang}
+								destaque={i === 0}
+							/>
+						</li>
+					))
+				}
+			</ol>
+
+			<h2 class="em-curso-titulo" id="em-curso">{t("missoes.active")}</h2>
+			<ul class="em-curso" role="list">
+				{
+					emCurso.map((missao) => (
+						<li>
+							<MissaoEmCurso missao={missao} lang={lang} />
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<div class="wrap duas-colunas">
+			<section id="equipamento" class="section" aria-labelledby="equip-titulo">
+				<div class="section-head">
+					<p class="label">{t("nav.equipamento.common")}</p>
+					<h2 id="equip-titulo">{t("nav.equipamento")}</h2>
+				</div>
+				<dl class="equipamento">
+					{
+						EQUIPAMENTO.map(({ categoria, itens }) => (
+							<div class:list={{ treino: categoria === "equip.treino" }}>
+								<dt class="label">{t(categoria)}</dt>
+								<dd>{itens.join(" · ")}</dd>
+							</div>
+						))
+					}
+				</dl>
+			</section>
+
+			<section id="lore" class="section" aria-labelledby="lore-titulo">
+				<div class="section-head">
+					<p class="label">{t("nav.lore.common")}</p>
+					<h2 id="lore-titulo">{t("nav.lore")}</h2>
+				</div>
+				<p class="lore">{t("lore.text")}</p>
+				<p class="idiomas">{t("lore.langs")}</p>
+			</section>
+		</div>
+
+		<section id="recrutar" class="recrutar" aria-labelledby="recrutar-titulo">
+			<div class="wrap recrutar-inner">
+				<div class="section-head">
+					<p class="label">{t("nav.recrutar.common")}</p>
+					<h2 id="recrutar-titulo">{t("recrutar.title")}</h2>
+				</div>
+				<ul class="contatos" role="list">
+					{
+						contatos.map((c) => (
+							<li>
+								<a href={c.href}>
+									<span class="label">{c.label}</span>
+									<span class="valor">{c.value}</span>
+								</a>
+							</li>
+						))
+					}
+					<li>
+						<a href={CV_PATH} download>
+							<span class="label">PDF</span>
+							<span class="valor">{t("recrutar.cv")}</span>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</section>
 	</main>
+
+	<footer class="wrap rodape">
+		<p class="label">© {new Date().getFullYear()} João Vitor</p>
+	</footer>
 </BaseLayout>
+
+<style>
+	main:focus {
+		outline: none;
+	}
+
+	.concluidas,
+	.em-curso,
+	.contatos {
+		list-style: none;
+		padding: 0;
+	}
+
+	.concluidas {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.em-curso-titulo {
+		margin: var(--space-section) 0 var(--space-4);
+		font-size: var(--text-xl);
+		text-transform: uppercase;
+	}
+
+	.em-curso {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	@media (min-width: 48rem) {
+		.em-curso {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.duas-colunas {
+		display: grid;
+		column-gap: var(--space-section);
+	}
+
+	@media (min-width: 60rem) {
+		.duas-colunas {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	.equipamento div {
+		display: grid;
+		grid-template-columns: 8rem 1fr;
+		gap: var(--space-3);
+		align-items: baseline;
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.equipamento dd {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 800;
+		font-size: var(--text-lg);
+		text-transform: uppercase;
+	}
+
+	.equipamento .treino {
+		border-bottom: 0;
+	}
+
+	.equipamento .treino dt {
+		color: var(--color-accent);
+	}
+
+	.equipamento .treino dd {
+		color: var(--color-text-muted);
+	}
+
+	.lore {
+		font-size: var(--text-lg);
+		line-height: 1.55;
+		max-width: 60ch;
+	}
+
+	.idiomas {
+		margin-top: var(--space-4);
+		color: var(--color-text-muted);
+	}
+
+	/* Recrutar: bloco azul com texto escuro. */
+	.recrutar {
+		margin-top: var(--space-section);
+		padding-block: var(--space-section);
+		background: var(--color-sky);
+		color: var(--color-on-sky);
+	}
+
+	.recrutar .label {
+		color: var(--color-on-sky);
+	}
+
+	.recrutar-inner {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.contatos {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+	}
+
+	.contatos a {
+		display: flex;
+		flex-direction: column;
+		padding: var(--space-2) var(--space-4);
+		border: 3px solid var(--color-on-sky);
+		color: var(--color-on-sky);
+		text-decoration: none;
+		font-weight: 700;
+		overflow-wrap: anywhere;
+	}
+
+	.contatos a:hover,
+	.contatos a:focus-visible,
+	.contatos a:active {
+		background: var(--color-on-sky);
+		color: var(--color-white);
+	}
+
+	.contatos a:hover .label,
+	.contatos a:focus-visible .label,
+	.contatos a:active .label {
+		color: var(--color-sky);
+	}
+
+	.recrutar :focus-visible {
+		outline-color: var(--color-on-sky);
+	}
+
+	.rodape {
+		padding-block: var(--space-5);
+	}
+</style>

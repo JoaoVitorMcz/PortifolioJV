@@ -1,0 +1,165 @@
+---
+import { CV_PATH, PERSON } from "../consts";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+	lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+
+const menu = [
+	{ href: "#missoes", rpg: t("nav.missoes"), common: t("nav.missoes.common") },
+	{
+		href: "#equipamento",
+		rpg: t("nav.equipamento"),
+		common: t("nav.equipamento.common"),
+	},
+	{ href: "#lore", rpg: t("nav.lore"), common: t("nav.lore.common") },
+	{
+		href: "#recrutar",
+		rpg: t("nav.recrutar"),
+		common: t("nav.recrutar.common"),
+	},
+];
+---
+
+<header class="hero wrap">
+	<div class="ficha">
+		<p class="label kicker">{t("hero.kicker")}</p>
+		<h1>{PERSON.name}</h1>
+		<p class="classe">
+			<span class="classe-nome">{t("hero.class")}</span>
+			<span class="classe-busca">{t("hero.seeking")}</span>
+		</p>
+		<p class="meta">{t("hero.meta")}</p>
+		<div class="ctas">
+			<a class="btn btn-primary" href="#missoes">{t("hero.ctaProjects")}</a>
+			<a class="btn" href={CV_PATH} download>{t("hero.ctaCv")}</a>
+		</div>
+	</div>
+
+	<nav class="menu" aria-label={t("nav.label")}>
+		<ul>
+			{
+				menu.map((item) => (
+					<li>
+						<a href={item.href}>
+							<span class="menu-rpg">{item.rpg}</span>
+							<span class="label">{item.common}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</header>
+
+<style>
+	.hero {
+		display: grid;
+		gap: var(--space-5);
+		padding-block: var(--space-section) calc(var(--space-section) / 2);
+	}
+
+	@media (min-width: 60rem) {
+		.hero {
+			grid-template-columns: 1fr auto;
+			align-items: end;
+		}
+	}
+
+	.ficha {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		min-width: 0;
+	}
+
+	.kicker {
+		color: var(--color-accent);
+	}
+
+	h1 {
+		/* O itálico avança à esquerda: o respiro evita que o J saia da margem. */
+		padding-inline-start: 0.08em;
+		text-transform: uppercase;
+		line-height: 0.95;
+		overflow-wrap: break-word;
+	}
+
+	.classe {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-4);
+		align-items: baseline;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 800;
+		text-transform: uppercase;
+		font-size: var(--text-lg);
+	}
+
+	.classe-nome {
+		background: var(--color-white);
+		color: var(--color-on-white);
+		padding: 0 var(--space-3);
+	}
+
+	.meta {
+		color: var(--color-text-muted);
+		max-width: 40ch;
+	}
+
+	.ctas {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin-top: var(--space-2);
+	}
+
+	.menu ul {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	@media (max-width: 59.99rem) {
+		.menu ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.menu a {
+		display: flex;
+		flex-direction: column;
+		padding: var(--space-2) var(--space-3);
+		border-left: 3px solid var(--color-line);
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.menu-rpg {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 900;
+		font-size: var(--text-lg);
+		text-transform: uppercase;
+		line-height: 1.1;
+	}
+
+	.menu a:hover,
+	.menu a:focus-visible,
+	.menu a:active {
+		border-left-color: var(--color-sky);
+		background: var(--color-surface);
+	}
+
+	.menu a:hover .menu-rpg,
+	.menu a:focus-visible .menu-rpg,
+	.menu a:active .menu-rpg {
+		color: var(--color-accent);
+	}
+</style>
