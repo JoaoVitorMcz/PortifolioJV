@@ -16,7 +16,8 @@ export default defineConfig({
 			cssVariable: "--font-jost",
 			weights: ["700 900"],
 			styles: ["italic"],
-			subsets: ["latin"],
+			// latin-ext para o ō de Tetsumyō, Meikō e Rendō.
+			subsets: ["latin", "latin-ext"],
 			fallbacks: ["sans-serif"],
 		},
 		{
