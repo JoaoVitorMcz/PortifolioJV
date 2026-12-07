@@ -1,0 +1,84 @@
+---
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+	/** Título da página (h1). */
+	heading: string;
+	/** Rótulo em mono acima do título: o termo comum. */
+	label: string;
+	description: string;
+}
+
+const { heading, label, description } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<BaseLayout
+	title={`${heading} · ${t("site.title")}`}
+	description={description}
+	translated={false}
+>
+	<main id="conteudo" class="wrap pagina">
+		<a class="voltar" href="/">{t("notFound.back")}</a>
+		<header class="topo">
+			<p class="label tag">{label}</p>
+			<h1>{heading}</h1>
+		</header>
+		<div class="prosa">
+			<slot />
+		</div>
+	</main>
+</BaseLayout>
+
+<style>
+	.pagina {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
+		padding-block: var(--space-5) var(--space-section);
+		max-width: min(48rem, 100% - 2 * var(--gutter));
+	}
+
+	.voltar {
+		align-self: flex-start;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		text-underline-offset: 0.2em;
+	}
+
+	.voltar::before {
+		content: "← " / "";
+	}
+
+	.topo {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.tag {
+		color: var(--color-accent);
+	}
+
+	h1 {
+		padding-inline-start: 0.08em;
+		font-size: var(--text-2xl);
+		text-transform: uppercase;
+	}
+
+	/* Texto longo fica calmo. */
+	.prosa {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		line-height: 1.7;
+		max-width: 65ch;
+	}
+
+	.prosa :global(h2) {
+		margin-top: var(--space-4);
+		font-size: var(--text-xl);
+		text-transform: uppercase;
+	}
+</style>
