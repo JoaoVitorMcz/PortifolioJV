@@ -77,6 +77,7 @@ const pt = {
 	"lore.more": "Lore completa",
 	"footer.sobre": "Sobre mim",
 	"footer.privacidade": "Privacidade",
+	"footer.segredo": "Segredo",
 	"sobre.title": "Sobre mim",
 	"sobre.description":
 		"Trajetória, formação e vínculos de João Vitor Menezes Cortez, dev full stack.",
@@ -166,6 +167,7 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"lore.more": "Full lore",
 		"footer.sobre": "About me",
 		"footer.privacidade": "Privacy",
+		"footer.segredo": "Secret",
 		"sobre.title": "About me",
 		"sobre.description":
 			"Background, education and community of João Vitor Menezes Cortez, full stack dev.",
