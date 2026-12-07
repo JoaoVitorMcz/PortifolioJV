@@ -1,0 +1,22 @@
+---
+import { PERSON } from "../consts";
+import { useTranslations } from "../i18n/utils";
+import PaginaSimples from "../layouts/PaginaSimples.astro";
+
+const t = useTranslations("pt");
+// TODO(#20): quando o analytics sem cookies entrar, dizer aqui qual é e o que ele mede.
+---
+
+<PaginaSimples
+	heading={t("privacidade.title")}
+	label={t("privacidade.updated")}
+	description={t("privacidade.description")}
+>
+	<p>{t("privacidade.p1")}</p>
+	<p>{t("privacidade.p2")}</p>
+	<p>{t("privacidade.p3")}</p>
+	<p>
+		{t("privacidade.contact")}{" "}
+		<a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
+	</p>
+</PaginaSimples>

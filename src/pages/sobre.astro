@@ -1,0 +1,46 @@
+---
+import { CV_PATH } from "../consts";
+import { useTranslations } from "../i18n/utils";
+import PaginaSimples from "../layouts/PaginaSimples.astro";
+
+const t = useTranslations("pt");
+---
+
+<PaginaSimples
+	heading={t("nav.lore")}
+	label={t("nav.lore.common")}
+	description={t("sobre.description")}
+>
+	<p class="lore">{t("sobre.lore")}</p>
+
+	<h2>{t("sobre.formacao")}</h2>
+	<p>{t("sobre.formacao.text")}</p>
+
+	<h2>
+		{t("sobre.vinculos")}
+		<span class="label">{t("sobre.vinculos.common")}</span>
+	</h2>
+	<p>{t("sobre.vinculos.text")}</p>
+
+	<h2>{t("sobre.idiomas")}</h2>
+	<p>{t("lore.langs")}</p>
+
+	<a class="btn btn-primary cv" href={CV_PATH} download>{t("hero.ctaCv")}</a>
+</PaginaSimples>
+
+<style>
+	.lore {
+		font-size: var(--text-lg);
+	}
+
+	h2 .label {
+		display: block;
+		margin-top: var(--space-1);
+		font-style: normal;
+	}
+
+	.cv {
+		align-self: flex-start;
+		margin-top: var(--space-4);
+	}
+</style>

@@ -74,6 +74,38 @@ const pt = {
 	"recrutar.title": "Recrutar para a party",
 	"recrutar.email": "E-mail",
 	"recrutar.cv": "Currículo (PDF)",
+	"lore.more": "Lore completa",
+	"footer.sobre": "Sobre mim",
+	"footer.privacidade": "Privacidade",
+	"sobre.title": "Sobre mim",
+	"sobre.description":
+		"Trajetória, formação e vínculos de João Vitor Menezes Cortez, dev full stack.",
+	"sobre.lore": "[Sua lore completa: trajetória em primeira pessoa.]",
+	"sobre.formacao": "Formação",
+	"sobre.formacao.text":
+		"Análise e Desenvolvimento de Sistemas no Centro Universitário Integrado, em Campo Mourão (PR). Formatura em julho de 2027.",
+	"sobre.vinculos": "Vínculos",
+	"sobre.vinculos.common": "Eventos e comunidade",
+	"sobre.vinculos.text":
+		"[Hackathon: nome do evento, ano, o MVP agrícola e o seu papel no time.]",
+	"sobre.idiomas": "Idiomas",
+	"privacidade.title": "Privacidade",
+	"privacidade.description":
+		"Como o portfólio de João Vitor trata dados: sem cookies e sem coleta de dados pessoais.",
+	"privacidade.updated": "Atualizada em dezembro de 2026",
+	"privacidade.p1":
+		"Este site não usa cookies, não tem formulário e não coleta dados pessoais de quem o visita.",
+	"privacidade.p2":
+		"As fontes são servidas pelo próprio site, sem serviços de terceiros. A hospedagem é da Vercel, que registra dados técnicos de acesso, como o endereço IP, para entregar as páginas e proteger o servidor.",
+	"privacidade.p3":
+		"Os links para LinkedIn e GitHub levam a sites com políticas de privacidade próprias.",
+	"privacidade.contact": "Dúvidas sobre privacidade:",
+	"notFound.title": "Página não encontrada",
+	"notFound.code": "Erro 404",
+	"notFound.npc":
+		"Toquei o sino três vezes. Nada respondeu. Essa página não existe em nenhum canto.",
+	"notFound.back": "Voltar para a ficha",
+	"notFound.back.common": "Página inicial",
 } as const;
 
 export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
@@ -131,5 +163,37 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"recrutar.title": "Recruit to the party",
 		"recrutar.email": "Email",
 		"recrutar.cv": "Résumé (PDF)",
+		"lore.more": "Full lore",
+		"footer.sobre": "About me",
+		"footer.privacidade": "Privacy",
+		"sobre.title": "About me",
+		"sobre.description":
+			"Background, education and community of João Vitor Menezes Cortez, full stack dev.",
+		"sobre.lore": "[Your full lore: your story in the first person.]",
+		"sobre.formacao": "Education",
+		"sobre.formacao.text":
+			"Systems Analysis and Development at Centro Universitário Integrado, in Campo Mourão, Brazil. Graduating in July 2027.",
+		"sobre.vinculos": "Bonds",
+		"sobre.vinculos.common": "Events and community",
+		"sobre.vinculos.text":
+			"[Hackathon: event name, year, the agricultural MVP and your role on the team.]",
+		"sobre.idiomas": "Languages",
+		"privacidade.title": "Privacy",
+		"privacidade.description":
+			"How João Vitor's portfolio handles data: no cookies and no personal data collected.",
+		"privacidade.updated": "Updated in December 2026",
+		"privacidade.p1":
+			"This site uses no cookies, has no forms and collects no personal data from visitors.",
+		"privacidade.p2":
+			"Fonts are served by the site itself, with no third-party services. Hosting is by Vercel, which logs technical access data, such as the IP address, to deliver pages and protect the server.",
+		"privacidade.p3":
+			"The LinkedIn and GitHub links lead to sites with their own privacy policies.",
+		"privacidade.contact": "Privacy questions:",
+		"notFound.title": "Page not found",
+		"notFound.code": "Error 404",
+		"notFound.npc":
+			"I rang the bell three times. Nothing answered. This page doesn't exist in any corner.",
+		"notFound.back": "Back to the character sheet",
+		"notFound.back.common": "Home page",
 	},
 };

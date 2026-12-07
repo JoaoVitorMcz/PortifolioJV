@@ -1,0 +1,102 @@
+---
+import { useTranslations } from "../i18n/utils";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const t = useTranslations("pt");
+---
+
+<BaseLayout
+	title={`${t("notFound.title")} · ${t("site.title")}`}
+	description={t("notFound.title")}
+	noindex
+	translated={false}
+>
+	<main id="conteudo" class="wrap perdido">
+		<p class="label codigo">{t("notFound.code")}</p>
+		<h1>{t("notFound.title")}</h1>
+
+		<p class="fala">
+			{t("notFound.npc")}
+			<span class="seta" aria-hidden="true"></span>
+		</p>
+
+		<a class="voltar" href="/">
+			<span class="voltar-rpg">{t("notFound.back")}</span>
+			<span class="label">{t("notFound.back.common")}</span>
+		</a>
+	</main>
+</BaseLayout>
+
+<style>
+	.perdido {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-4);
+		padding-block: var(--space-section);
+		min-height: 70vh;
+		justify-content: center;
+	}
+
+	.codigo {
+		color: var(--color-accent);
+	}
+
+	h1 {
+		padding-inline-start: 0.08em;
+		font-size: var(--text-2xl);
+		text-transform: uppercase;
+	}
+
+	/* Caixa de diálogo de NPC. */
+	.fala {
+		position: relative;
+		max-width: 40rem;
+		padding: var(--space-4) var(--space-5) var(--space-5) var(--space-4);
+		border: 3px solid var(--color-white);
+		background: var(--color-surface);
+		font-size: var(--text-lg);
+		line-height: 1.5;
+	}
+
+	/* O detalhe vermelho desta tela: o indicador de "continuar". */
+	.seta {
+		position: absolute;
+		right: var(--space-3);
+		bottom: var(--space-3);
+		width: 0;
+		height: 0;
+		border-left: 0.5rem solid transparent;
+		border-right: 0.5rem solid transparent;
+		border-top: 0.7rem solid var(--color-red);
+	}
+
+	.voltar {
+		display: flex;
+		flex-direction: column;
+		margin-top: var(--space-3);
+		padding: var(--space-2) var(--space-4);
+		background: var(--color-sky);
+		color: var(--color-on-sky);
+		text-decoration: none;
+	}
+
+	.voltar .label {
+		color: var(--color-on-sky);
+	}
+
+	.voltar-rpg {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 900;
+		font-size: var(--text-lg);
+		text-transform: uppercase;
+	}
+
+	.voltar:hover,
+	.voltar:focus-visible,
+	.voltar:active {
+		background: var(--color-white);
+		color: var(--color-on-white);
+	}
+</style>
