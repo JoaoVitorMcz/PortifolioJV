@@ -21,6 +21,7 @@ const menu = [
 		href: "#recrutar",
 		rpg: t("nav.recrutar"),
 		common: t("nav.recrutar.common"),
+		bloco: true,
 	},
 ];
 ---
@@ -28,26 +29,50 @@ const menu = [
 <header class="hero wrap">
 	<div class="ficha">
 		<p class="label kicker">{t("hero.kicker")}</p>
-		<h1>{PERSON.name}</h1>
+
+		<!-- Nome em blocos: leitores de tela ouvem só o aria-label. -->
+		<h1 class="nome" aria-label={PERSON.name}>
+			<span class="linha" aria-hidden="true">
+				<span class="b b-branco t-xl" style="--rot: -3deg">J</span>
+				<span class="b t-md">O</span>
+				<span class="b b-azul t-lg" style="--rot: 2deg">Ã</span>
+				<span class="b t-xl">O</span>
+			</span>
+			<span class="linha recuo-2" aria-hidden="true">
+				<span class="b c-azul t-lg">V</span>
+				<span class="b b-branco t-md" style="--rot: -2deg">itor</span>
+			</span>
+			<span class="linha recuo-3" aria-hidden="true">
+				<span class="b b-contorno t-sm" style="--rot: 0deg">Menezes</span>
+				<span class="b b-azul t-sm" style="--rot: -2deg">Cortez</span>
+			</span>
+		</h1>
+
 		<p class="classe">
-			<span class="classe-nome">{t("hero.class")}</span>
-			<span class="classe-busca">{t("hero.seeking")}</span>
+			<span class="tag tag-cheia">{t("hero.class")}</span>
+			<span class="tag tag-contorno">{t("hero.seeking")}</span>
 		</p>
 		<p class="meta">{t("hero.meta")}</p>
 		<div class="ctas">
-			<a class="btn btn-primary" href="#missoes">{t("hero.ctaProjects")}</a>
-			<a class="btn" href={CV_PATH} download>{t("hero.ctaCv")}</a>
+			<a class="cta cta-primaria" href="#missoes">{t("hero.ctaProjects")}</a>
+			<a class="cta" href={CV_PATH} download>{t("hero.ctaCv")}</a>
 		</div>
 	</div>
 
 	<nav class="menu" aria-label={t("nav.label")}>
-		<ul>
+		<ul role="list">
 			{
-				menu.map((item) => (
-					<li>
-						<a href={item.href}>
-							<span class="menu-rpg">{item.rpg}</span>
-							<span class="label">{item.common}</span>
+				menu.map((item, i) => (
+					<li style={`--rot: ${[-3, 1, -1, 2][i]}deg`}>
+						<a href={item.href} class:list={{ bloco: item.bloco }}>
+							<span class="seta" aria-hidden="true" />
+							<span class="textos">
+								<span class="menu-rpg">
+									<span class="ini">{item.rpg.slice(0, 1)}</span>
+									{item.rpg.slice(1)}
+								</span>
+								<span class="label">{item.common}</span>
+							</span>
 						</a>
 					</li>
 				))
@@ -57,10 +82,22 @@ const menu = [
 </header>
 
 <style>
+	/*
+	 * --k escala todas as diagonais: menores no celular, cheias no desktop.
+	 * Cada bloco define --rot; a inclinação base é --skew.
+	 */
 	.hero {
+		--k: 0.5;
+		--skew: -10deg;
 		display: grid;
 		gap: var(--space-5);
 		padding-block: var(--space-section) calc(var(--space-section) / 2);
+	}
+
+	@media (min-width: 48rem) {
+		.hero {
+			--k: 1;
+		}
 	}
 
 	@media (min-width: 60rem) {
@@ -81,85 +118,264 @@ const menu = [
 		color: var(--color-accent);
 	}
 
-	h1 {
-		/* O itálico avança à esquerda: o respiro evita que o J saia da margem. */
-		padding-inline-start: 0.08em;
+	/* Nome em blocos */
+	.nome {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		padding: var(--space-3) 0 0 var(--space-3);
+		font-size: 1rem;
+		font-weight: 900;
+		line-height: 0.9;
 		text-transform: uppercase;
-		line-height: 0.95;
-		overflow-wrap: break-word;
 	}
 
+	.linha {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 0.375rem;
+	}
+
+	.recuo-2 {
+		padding-left: clamp(1.5rem, 5vw, 3.5rem);
+	}
+
+	.recuo-3 {
+		gap: 0.625rem;
+		margin-top: var(--space-2);
+		padding-left: clamp(0.5rem, 2vw, 1.5rem);
+	}
+
+	.b {
+		display: inline-block;
+		color: var(--color-white);
+	}
+
+	.t-xl {
+		font-size: clamp(3.75rem, 2.6rem + 5vw, 7.25rem);
+	}
+
+	.t-lg {
+		font-size: clamp(3.25rem, 2.3rem + 4.3vw, 6.25rem);
+	}
+
+	.t-md {
+		font-size: clamp(2.75rem, 1.9rem + 3.6vw, 5.5rem);
+	}
+
+	.t-sm {
+		font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+	}
+
+	/* Altura para o til e para a perna do J ficarem dentro do bloco. */
+	.b-branco,
+	.b-azul,
+	.b-contorno {
+		padding: 0.14em 0.15em 0.1em;
+		line-height: 1;
+		transform: skewX(calc(var(--skew) * var(--k)))
+			rotate(calc(var(--rot, 0deg) * var(--k)));
+	}
+
+	.b-branco {
+		background: var(--color-white);
+		color: var(--color-on-white);
+	}
+
+	.b-azul {
+		background: var(--color-sky);
+		color: var(--color-on-sky);
+	}
+
+	.c-azul {
+		color: var(--color-accent);
+	}
+
+	.b-contorno {
+		padding: 0.15em 0.4em;
+		border: 3px solid var(--color-white);
+		background: var(--color-bg);
+	}
+
+	.recuo-3 .b-azul {
+		padding: 0.15em 0.45em;
+	}
+
+	/* Classe e busca */
 	.classe {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-2) var(--space-4);
-		align-items: baseline;
+		gap: var(--space-3);
+		margin-top: var(--space-3);
+		padding-left: var(--space-2);
 		font-family: var(--font-display);
 		font-style: italic;
-		font-weight: 800;
-		text-transform: uppercase;
 		font-size: var(--text-lg);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
 	}
 
-	.classe-nome {
+	.tag {
+		padding: var(--space-1) var(--space-4);
+		transform: skewX(calc(-14deg * var(--k)));
+	}
+
+	.tag-cheia {
 		background: var(--color-white);
 		color: var(--color-on-white);
-		padding: 0 var(--space-3);
+		font-weight: 800;
+	}
+
+	.tag-contorno {
+		border: 2px solid var(--color-white);
+		font-weight: 700;
 	}
 
 	.meta {
+		padding-left: var(--space-2);
 		color: var(--color-text-muted);
-		max-width: 40ch;
+		max-width: 44ch;
 	}
 
+	/* Botões inclinados: hover, foco e clique iguais. */
 	.ctas {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-3);
 		margin-top: var(--space-2);
+		padding-left: var(--space-2);
 	}
 
+	.cta {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		padding: var(--space-2) var(--space-4);
+		border: 2px solid var(--color-white);
+		color: var(--color-white);
+		font-weight: 700;
+		text-decoration: none;
+		transform: skewX(calc(-14deg * var(--k)));
+	}
+
+	.cta-primaria {
+		border-color: var(--color-sky);
+		background: var(--color-sky);
+		color: var(--color-on-sky);
+	}
+
+	.cta:hover,
+	.cta:focus-visible,
+	.cta:active {
+		border-color: var(--color-white);
+		background: var(--color-white);
+		color: var(--color-on-white);
+	}
+
+	/* Menu estilo Persona */
+	/* Cada item tem só a largura do texto. */
 	.menu ul {
-		list-style: none;
-		padding: 0;
 		display: grid;
+		justify-items: start;
 		gap: var(--space-2);
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 900;
+		text-transform: uppercase;
 	}
 
-	@media (max-width: 59.99rem) {
-		.menu ul {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	.menu li {
+		transform: rotate(calc(var(--rot) * var(--k)));
 	}
 
 	.menu a {
 		display: flex;
-		flex-direction: column;
-		padding: var(--space-2) var(--space-3);
-		border-left: 3px solid var(--color-line);
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-1) var(--space-4);
 		color: var(--color-text);
 		text-decoration: none;
 	}
 
-	.menu-rpg {
-		font-family: var(--font-display);
-		font-style: italic;
-		font-weight: 900;
-		font-size: var(--text-lg);
-		text-transform: uppercase;
-		line-height: 1.1;
+	.textos {
+		display: flex;
+		flex-direction: column;
 	}
 
+	.menu-rpg {
+		font-size: var(--text-xl);
+		line-height: 1.05;
+	}
+
+	.ini {
+		color: var(--color-accent);
+		font-size: 1.2em;
+	}
+
+	.menu .label {
+		font-style: normal;
+	}
+
+	.menu a.bloco {
+		background: var(--color-sky);
+		color: var(--color-on-sky);
+		transform: skewX(calc(-12deg * var(--k)));
+	}
+
+	.menu a.bloco .ini,
+	.menu a.bloco .label {
+		color: var(--color-on-sky);
+	}
+
+	/* O triângulo vermelho só existe no item selecionado. */
+	.seta {
+		display: none;
+		width: 0;
+		height: 0;
+		border-top: 0.55rem solid transparent;
+		border-bottom: 0.55rem solid transparent;
+		border-left: 0.85rem solid var(--color-red);
+	}
+
+	/*
+	 * Item selecionado: em repouso é o primeiro; com mouse ou Tab, o apontado.
+	 * Hover, foco e clique têm o mesmo tratamento.
+	 */
+	.menu ul:not(:hover, :focus-within) li:first-child a,
 	.menu a:hover,
 	.menu a:focus-visible,
 	.menu a:active {
-		border-left-color: var(--color-sky);
-		background: var(--color-surface);
+		background: var(--color-white);
+		color: var(--color-on-white);
+		transform: skewX(calc(-12deg * var(--k)))
+			translateX(calc(-0.75rem * var(--k)));
 	}
 
-	.menu a:hover .menu-rpg,
-	.menu a:focus-visible .menu-rpg,
-	.menu a:active .menu-rpg {
-		color: var(--color-accent);
+	.menu ul:not(:hover, :focus-within) li:first-child .seta,
+	.menu a:hover .seta,
+	.menu a:focus-visible .seta,
+	.menu a:active .seta {
+		display: block;
+	}
+
+	.menu ul:not(:hover, :focus-within) li:first-child .label,
+	.menu a:hover .label,
+	.menu a:focus-visible .label,
+	.menu a:active .label {
+		color: var(--color-on-white-muted);
+	}
+
+	.menu ul:not(:hover, :focus-within) li:first-child .ini,
+	.menu a:hover .ini,
+	.menu a:focus-visible .ini,
+	.menu a:active .ini {
+		color: inherit;
+	}
+
+	.menu a:focus-visible {
+		outline-color: var(--color-sky);
 	}
 </style>

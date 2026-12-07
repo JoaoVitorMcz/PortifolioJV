@@ -21,6 +21,7 @@
 	--color-accent: var(--color-sky);
 	--color-on-sky: var(--color-bg);
 	--color-on-white: var(--color-bg);
+	--color-on-white-muted: #3a4754;
 	--color-focus: var(--color-sky);
 	--color-surface: #121a22;
 	--color-line: #1e2933;
