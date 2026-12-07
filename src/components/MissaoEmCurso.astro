@@ -1,18 +1,25 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import type { Lang } from "../i18n/ui";
+import { htmlLang, type Lang } from "../i18n/ui";
 import { useTranslations } from "../i18n/utils";
 import { slugDe } from "../lib/missoes";
 
 interface Props {
 	missao: CollectionEntry<"missoes">;
 	lang: Lang;
+	/** Data do último commit, vinda do GitHub no build. */
+	ultimoCommit?: Date | null;
 }
 
-const { missao, lang } = Astro.props;
+const { missao, lang, ultimoCommit } = Astro.props;
 const { titulo, resumo, stack, repo, etapas } = missao.data;
 const t = useTranslations(lang);
 const id = `missao-${slugDe(missao)}`;
+const dataFormatada =
+	ultimoCommit &&
+	new Intl.DateTimeFormat(htmlLang[lang], { dateStyle: "medium" }).format(
+		ultimoCommit,
+	);
 ---
 
 <article class="missao" aria-labelledby={id}>
@@ -43,6 +50,14 @@ const id = `missao-${slugDe(missao)}`;
 	<ul class="stack" aria-label={t("missoes.stack")}>
 		{stack.map((item) => <li>{item}</li>)}
 	</ul>
+	{
+		ultimoCommit && (
+			<p class="ultimo label">
+				{t("missoes.lastCommit")}{" "}
+				<time datetime={ultimoCommit.toISOString()}>{dataFormatada}</time>
+			</p>
+		)
+	}
 	<a class="repo" href={repo}>
 		{t("missoes.repo")}<span class="visually-hidden">: {titulo}</span>
 	</a>
@@ -110,6 +125,20 @@ const id = `missao-${slugDe(missao)}`;
 		color: var(--color-text-muted);
 	}
 
+	.ultimo {
+		margin-top: auto;
+		color: var(--color-text-muted);
+	}
+
+	.ultimo + .repo {
+		margin-top: 0;
+	}
+
+	.ultimo time {
+		color: var(--color-text);
+	}
+
+	/* A data e o link ficam no pé do cartão, tenha data ou não. */
 	.repo {
 		margin-top: auto;
 		font-family: var(--font-display);
