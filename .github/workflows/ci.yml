@@ -25,3 +25,6 @@ jobs:
         run: npx astro check
       - name: Build
         run: npx astro build
+        env:
+          # Data do último commit das missões (API do GitHub) sem limite apertado.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

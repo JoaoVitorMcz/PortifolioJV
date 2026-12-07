@@ -1,0 +1,28 @@
+name: Rebuild diário
+
+# Refaz o site uma vez por dia para atualizar a data do último commit das
+# missões em curso (e tirar da lista as paradas há mais de 60 dias).
+# O deploy hook é criado na Vercel (Settings > Git > Deploy Hooks) e guardado
+# no secret VERCEL_DEPLOY_HOOK. É uma URL secreta: nunca no repositório.
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # 6h em Brasília
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispara o deploy hook da Vercel
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::Secret VERCEL_DEPLOY_HOOK não configurado; nada a fazer."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Deploy disparado."
