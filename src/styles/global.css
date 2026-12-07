@@ -111,3 +111,56 @@ dd {
 	border-color: var(--color-white);
 	color: var(--color-on-white);
 }
+
+/*
+ * Transição entre páginas (View Transitions nativas, entre documentos).
+ * Cortina diagonal azul-céu: a página velha sai pela diagonal, o azul
+ * aparece por baixo e a nova entra atrás dele. O raio acende por cima.
+ * Com movimento reduzido não há transição: a troca é instantânea.
+ * Navegadores sem suporte trocam de página normalmente.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+::view-transition {
+	background: var(--color-sky);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	mix-blend-mode: normal;
+	/* Longhands: o minificador troca o atalho sem nome por "none". */
+	animation-duration: 0.32s;
+	animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+	animation-fill-mode: both;
+}
+
+::view-transition-old(root) {
+	animation-name: cortina-sai;
+}
+
+::view-transition-new(root) {
+	animation-name: cortina-entra;
+	animation-delay: 0.22s;
+}
+
+@keyframes cortina-sai {
+	from {
+		clip-path: polygon(0% 0, 120% 0, 120% 100%, -20% 100%);
+	}
+	to {
+		clip-path: polygon(120% 0, 120% 0, 120% 100%, 100% 100%);
+	}
+}
+
+@keyframes cortina-entra {
+	from {
+		clip-path: polygon(-20% 0, 0% 0, -20% 100%, -20% 100%);
+	}
+	to {
+		clip-path: polygon(-20% 0, 120% 0, 100% 100%, -20% 100%);
+	}
+}
