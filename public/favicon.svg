@@ -10,17 +10,17 @@
 		<!-- Os dois vãos são recortados: ficam transparentes. -->
 		<mask id="vaos">
 			<rect width="32" height="32" fill="#fff"/>
-			<!-- Nakago-ana: hexágono alongado, afunilado, ponta aguda em cima. -->
-			<polygon points="16,8 18.4,12 17.7,21.6 16,23 14.3,21.6 13.6,12" fill="#000"/>
-			<!-- Hitsu-ana: oval achatado, só à esquerda de quem olha. -->
-			<ellipse cx="8.8" cy="16" rx="1.8" ry="3.5" fill="#000"/>
+			<!-- Nakago-ana: estreito e alongado, ponta aguda em cima, base reta. -->
+			<polygon points="16,6.8 17.6,9.8 17.8,20.4 14.2,20.4 14.4,9.8" fill="#000"/>
+			<!-- Hitsu-ana: oval pequeno e achatado, só à esquerda de quem olha. -->
+			<ellipse cx="8.2" cy="15.6" rx="2.1" ry="1.8" fill="#000"/>
 		</mask>
 	</defs>
 	<!-- Contorno mokkō: quatro lobos (círculos) com reentrâncias nas diagonais. -->
 	<g class="mokko" mask="url(#vaos)">
-		<circle cx="16" cy="11" r="7.6"/>
-		<circle cx="21" cy="16" r="7.6"/>
-		<circle cx="16" cy="21" r="7.6"/>
-		<circle cx="11" cy="16" r="7.6"/>
+		<circle cx="16" cy="10" r="9.4"/>
+		<circle cx="22" cy="16" r="9.4"/>
+		<circle cx="16" cy="22" r="9.4"/>
+		<circle cx="10" cy="16" r="9.4"/>
 	</g>
 </svg>
