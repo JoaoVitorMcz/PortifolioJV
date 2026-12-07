@@ -1,0 +1,57 @@
+---
+import { gerarLichtenberg } from "../lib/lichtenberg";
+
+// Gerado uma vez, no build. Mesma seed, mesmo raio em todas as páginas.
+const { porProfundidade, largura, altura } = gerarLichtenberg();
+const espessuras = [2.2, 1.5, 1.1, 0.8, 0.6, 0.5];
+---
+
+<svg
+	class="lichtenberg"
+	aria-hidden="true"
+	focusable="false"
+	viewBox={`0 0 ${largura} ${altura}`}
+	preserveAspectRatio="xMinYMin slice"
+	fill="none"
+	stroke="currentColor"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+>
+	{
+		porProfundidade.map(
+			(d, i) =>
+				d && (
+					<path
+						d={d}
+						stroke-width={espessuras[i] ?? 0.5}
+						vector-effect="non-scaling-stroke"
+					/>
+				),
+		)
+	}
+</svg>
+
+<style>
+	/*
+	 * Pálida em repouso. A transição de página e a porta secreta acendem a
+	 * figura mudando --lichtenberg-brilho (#16 e #17).
+	 */
+	.lichtenberg {
+		--lichtenberg-brilho: 0.12;
+		position: fixed;
+		inset-block: 0;
+		left: 0;
+		z-index: -1;
+		width: clamp(7rem, 22vw, 22rem);
+		height: 100%;
+		color: var(--color-sky);
+		opacity: var(--lichtenberg-brilho);
+		pointer-events: none;
+	}
+
+	@media (max-width: 47.99rem) {
+		.lichtenberg {
+			--lichtenberg-brilho: 0.08;
+		}
+	}
+</style>
