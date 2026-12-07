@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import Rodape from "../components/Rodape.astro";
 import { OG_IMAGE } from "../consts";
 import { defaultLang, htmlLang, languages, ogLocale } from "../i18n/ui";
 import "../styles/tokens.css";
@@ -103,5 +104,6 @@ const xDefault = new URL(
 	<body>
 		<a class="skip-link" href="#conteudo">{t("a11y.skip")}</a>
 		<slot />
+		<Rodape />
 	</body>
 </html>

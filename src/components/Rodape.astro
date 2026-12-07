@@ -1,0 +1,44 @@
+---
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<footer class="wrap rodape">
+	<p class="label">© {new Date().getFullYear()} João Vitor</p>
+	<ul role="list">
+		<li><a href="/sobre/">{t("footer.sobre")}</a></li>
+		<li><a href="/privacidade/">{t("footer.privacidade")}</a></li>
+	</ul>
+</footer>
+
+<style>
+	.rodape {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3) var(--space-5);
+		align-items: center;
+		justify-content: space-between;
+		padding-block: var(--space-5);
+	}
+
+	ul {
+		display: flex;
+		gap: var(--space-4);
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+	}
+
+	a {
+		color: var(--color-text-muted);
+		text-underline-offset: 0.2em;
+	}
+
+	a:hover,
+	a:focus-visible,
+	a:active {
+		color: var(--color-white);
+	}
+</style>
