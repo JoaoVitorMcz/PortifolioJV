@@ -6,6 +6,11 @@
 	box-sizing: border-box;
 }
 
+/* Blocos girados nunca geram rolagem horizontal. */
+body {
+	overflow-x: clip;
+}
+
 img,
 svg,
 video {
