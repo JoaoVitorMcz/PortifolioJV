@@ -6,10 +6,14 @@ const t = useTranslations(getLangFromUrl(Astro.url));
 
 <footer class="wrap rodape">
 	<p class="label">© {new Date().getFullYear()} João Vitor</p>
-	<ul role="list">
+	<ul class="links" role="list">
 		<li><a href="/sobre/">{t("footer.sobre")}</a></li>
 		<li><a href="/privacidade/">{t("footer.privacidade")}</a></li>
 	</ul>
+	<!-- Porta secreta: os sete segmentos da lâmina partida do Jon. -->
+	<a class="porta" href="/persona/" aria-label={t("footer.segredo")}>
+		{Array.from({ length: 7 }, () => <span aria-hidden="true" />)}
+	</a>
 </footer>
 
 <style>
@@ -18,27 +22,48 @@ const t = useTranslations(getLangFromUrl(Astro.url));
 		flex-wrap: wrap;
 		gap: var(--space-3) var(--space-5);
 		align-items: center;
-		justify-content: space-between;
 		padding-block: var(--space-5);
 	}
 
-	ul {
+	.links {
 		display: flex;
 		gap: var(--space-4);
+		margin-inline-start: auto;
 		padding: 0;
 		list-style: none;
 		font-family: var(--font-mono);
 		font-size: var(--text-sm);
 	}
 
-	a {
+	.links a {
 		color: var(--color-text-muted);
 		text-underline-offset: 0.2em;
 	}
 
-	a:hover,
-	a:focus-visible,
-	a:active {
+	.links a:hover,
+	.links a:focus-visible,
+	.links a:active {
 		color: var(--color-white);
+	}
+
+	/* Alvo de pelo menos 24px (WCAG 2.2), com os segmentos discretos dentro. */
+	.porta {
+		display: flex;
+		align-items: center;
+		gap: 3px;
+		min-height: 1.5rem;
+		padding: var(--space-2) var(--space-1);
+	}
+
+	.porta span {
+		width: 10px;
+		height: 3px;
+		background: var(--color-segmento);
+	}
+
+	.porta:hover span,
+	.porta:focus-visible span,
+	.porta:active span {
+		background: var(--color-sky);
 	}
 </style>

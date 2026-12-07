@@ -44,18 +44,29 @@ const id = `missao-${missao.id}`;
 </article>
 
 <style>
+	/* Corte diagonal no canto inferior direito, menor no celular. */
 	.missao {
+		--corte: 1.25rem;
 		display: grid;
 		gap: var(--space-3) var(--space-5);
-		padding: var(--space-4) var(--space-4) var(--space-5);
+		padding: var(--space-4) calc(var(--space-4) + var(--corte))
+			var(--space-5) var(--space-4);
 		background: var(--color-surface);
+		clip-path: polygon(
+			0 0,
+			100% 0,
+			calc(100% - var(--corte)) 100%,
+			0 100%
+		);
 	}
 
 	@media (min-width: 48rem) {
 		.missao {
+			--corte: 2.5rem;
 			grid-template-columns: auto 1fr auto;
 			align-items: center;
-			padding: var(--space-5);
+			padding: var(--space-5) calc(var(--space-5) + var(--corte))
+				var(--space-5) var(--space-5);
 		}
 	}
 
