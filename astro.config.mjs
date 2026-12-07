@@ -47,8 +47,8 @@ export default defineConfig({
 	integrations: [
 		mdx(),
 		sitemap({
-			// Fora do sitemap: a página secreta e, até a #18, o inglês provisório.
-			filter: (page) => !page.includes("/persona") && !page.includes("/en/"),
+			// Fora do sitemap: a página secreta.
+			filter: (page) => !page.includes("/persona"),
 			i18n: {
 				defaultLocale: "pt",
 				locales: { pt: "pt-BR", en: "en" },

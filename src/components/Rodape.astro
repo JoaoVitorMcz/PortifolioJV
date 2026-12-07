@@ -1,15 +1,46 @@
 ---
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import { htmlLang, type Lang, languages } from "../i18n/ui";
+import {
+	getLangFromUrl,
+	getLocalizedPath,
+	useTranslations,
+} from "../i18n/utils";
 
-const t = useTranslations(getLangFromUrl(Astro.url));
+interface Props {
+	/** A página existe nos outros idiomas? Só então mostra o seletor. */
+	translated?: boolean;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const outros = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 ---
 
 <footer class="wrap rodape">
 	<p class="label">© {new Date().getFullYear()} João Vitor</p>
 	<ul class="links" role="list">
-		<li><a href="/sobre/">{t("footer.sobre")}</a></li>
-		<li><a href="/privacidade/">{t("footer.privacidade")}</a></li>
+		<li><a href={getLocalizedPath("/sobre/", lang)}>{t("footer.sobre")}</a></li>
+		<li>
+			<a href={getLocalizedPath("/privacidade/", lang)}>
+				{t("footer.privacidade")}
+			</a>
+		</li>
 	</ul>
+	{
+		Astro.props.translated && (
+			<nav class="idioma" aria-label={t("footer.idioma")}>
+				{outros.map((l) => (
+					<a
+						href={getLocalizedPath(Astro.url.pathname, l)}
+						hreflang={htmlLang[l]}
+						lang={htmlLang[l]}
+					>
+						{languages[l]}
+					</a>
+				))}
+			</nav>
+		)
+	}
 	<!-- Porta secreta: os sete segmentos da lâmina partida do Jon. -->
 	<a
 		class="porta"
@@ -51,15 +82,24 @@ const t = useTranslations(getLangFromUrl(Astro.url));
 		font-size: var(--text-sm);
 	}
 
-	.links a {
+	.links a,
+	.idioma a {
 		color: var(--color-text-muted);
 		text-underline-offset: 0.2em;
 	}
 
 	.links a:hover,
 	.links a:focus-visible,
-	.links a:active {
+	.links a:active,
+	.idioma a:hover,
+	.idioma a:focus-visible,
+	.idioma a:active {
 		color: var(--color-white);
+	}
+
+	.idioma {
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
 	}
 
 	/* Alvo de pelo menos 24px (WCAG 2.2), com os segmentos discretos dentro. */

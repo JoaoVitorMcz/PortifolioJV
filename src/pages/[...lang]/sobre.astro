@@ -1,9 +1,11 @@
 ---
-import { CV_PATH } from "../consts";
-import { useTranslations } from "../i18n/utils";
-import PaginaSimples from "../layouts/PaginaSimples.astro";
+import { CV_PATH } from "../../consts";
+import { langPaths, useTranslations } from "../../i18n/utils";
+import PaginaSimples from "../../layouts/PaginaSimples.astro";
 
-const t = useTranslations("pt");
+export const getStaticPaths = langPaths;
+
+const t = useTranslations(Astro.props.lang);
 ---
 
 <PaginaSimples

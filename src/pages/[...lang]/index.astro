@@ -1,22 +1,22 @@
 ---
-import { getCollection } from "astro:content";
-import Hero from "../components/Hero.astro";
-import MissaoConcluida from "../components/MissaoConcluida.astro";
-import MissaoEmCurso from "../components/MissaoEmCurso.astro";
-import { CV_PATH, EQUIPAMENTO, PERSON, personJsonLd } from "../consts";
-import { useTranslations } from "../i18n/utils";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import MissaoConcluida from "../../components/MissaoConcluida.astro";
+import MissaoEmCurso from "../../components/MissaoEmCurso.astro";
+import { CV_PATH, EQUIPAMENTO, PERSON, personJsonLd } from "../../consts";
+import { getLocalizedPath, langPaths, useTranslations } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getMissoes } from "../../lib/missoes";
 
-const lang = "pt";
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props;
 const t = useTranslations(lang);
 const jsonLd = personJsonLd(
 	new URL(Astro.url.pathname, Astro.site),
 	t("seo.jobTitle"),
 );
 
-const missoes = (await getCollection("missoes")).sort(
-	(a, b) => a.data.ordem - b.data.ordem,
-);
+const missoes = await getMissoes(lang);
 const concluidas = missoes.filter((m) => m.data.status === "concluida");
 // No máximo duas missões em curso.
 const emCurso = missoes.filter((m) => m.data.status === "em-curso").slice(0, 2);
@@ -32,7 +32,7 @@ const contatos = [
 ];
 ---
 
-<BaseLayout jsonLd={jsonLd} translated={false}>
+<BaseLayout jsonLd={jsonLd}>
 	<Hero lang={lang} />
 
 	<main id="conteudo" tabindex="-1">
@@ -103,7 +103,7 @@ const contatos = [
 				</div>
 				<p class="lore">{t("lore.text")}</p>
 				<p class="idiomas">{t("lore.langs")}</p>
-				<a class="mais" href="/sobre/">{t("lore.more")}</a>
+				<a class="mais" href={getLocalizedPath("/sobre/", lang)}>{t("lore.more")}</a>
 			</section>
 		</div>
 
