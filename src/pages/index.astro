@@ -79,7 +79,17 @@ const contatos = [
 						EQUIPAMENTO.map(({ categoria, itens }) => (
 							<div class:list={{ treino: categoria === "equip.treino" }}>
 								<dt class="label">{t(categoria)}</dt>
-								<dd>{itens.join(" · ")}</dd>
+								<dd>
+									{itens.map((item, i) =>
+										i < itens.length - 1 ? (
+											<>
+												<span class="item">{item} ·</span>{" "}
+											</>
+										) : (
+											<span class="item">{item}</span>
+										),
+									)}
+								</dd>
 							</div>
 						))
 					}
@@ -178,6 +188,10 @@ const contatos = [
 		align-items: baseline;
 		padding-block: var(--space-2);
 		border-bottom: 1px solid var(--color-line);
+	}
+
+	.equipamento .item {
+		white-space: nowrap;
 	}
 
 	.equipamento dd {

@@ -83,11 +83,11 @@ const pt = {
 	"sobre.lore": "[Sua lore completa: trajetória em primeira pessoa.]",
 	"sobre.formacao": "Formação",
 	"sobre.formacao.text":
-		"Análise e Desenvolvimento de Sistemas no Centro Universitário Integrado, em Campo Mourão (PR). Formatura em julho de 2027.",
+		"Tecnólogo em Análise e Desenvolvimento de Sistemas no Centro Universitário Integrado, em Campo Mourão (PR), de fevereiro de 2025 a julho de 2027. Cursos complementares: Hardware, Montagem e Manutenção (CEBRAC, 2019 a 2020) e Aceleração de Carreiras (Centro Universitário Integrado, 2025).",
 	"sobre.vinculos": "Vínculos",
 	"sobre.vinculos.common": "Eventos e comunidade",
 	"sobre.vinculos.text":
-		"[Hackathon: nome do evento, ano, o MVP agrícola e o seu papel no time.]",
+		"MVP agrícola em hackathon (agosto de 2025): em equipe multidisciplinar e sob prazo curto, uma solução para o agronegócio que integra o Google Earth Engine a recursos de IA para analisar a oferta e a demanda de safras. [Nome do evento e o seu papel no time.]",
 	"sobre.idiomas": "Idiomas",
 	"privacidade.title": "Privacidade",
 	"privacidade.description":
@@ -172,11 +172,11 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"sobre.lore": "[Your full lore: your story in the first person.]",
 		"sobre.formacao": "Education",
 		"sobre.formacao.text":
-			"Systems Analysis and Development at Centro Universitário Integrado, in Campo Mourão, Brazil. Graduating in July 2027.",
+			"Associate degree in Systems Analysis and Development at Centro Universitário Integrado, in Campo Mourão, Brazil, from February 2025 to July 2027. Complementary courses: Hardware, Assembly and Maintenance (CEBRAC, 2019 to 2020) and Career Acceleration (Centro Universitário Integrado, 2025).",
 		"sobre.vinculos": "Bonds",
 		"sobre.vinculos.common": "Events and community",
 		"sobre.vinculos.text":
-			"[Hackathon: event name, year, the agricultural MVP and your role on the team.]",
+			"Agricultural MVP at a hackathon (August 2025): on a multidisciplinary team and a tight deadline, a solution for agribusiness that connects Google Earth Engine to AI to analyze crop supply and demand. [Event name and your role on the team.]",
 		"sobre.idiomas": "Languages",
 		"privacidade.title": "Privacy",
 		"privacidade.description":

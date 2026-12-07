@@ -3,8 +3,8 @@ titulo: Task Manager API
 status: concluida
 ordem: 2
 resumo: API REST de gerenciamento de tarefas, com validação, tratamento global de erros e documentação OpenAPI.
-resultado: "[Resultado concreto em uma frase.]"
-periodo: "[mês/ano a mês/ano]"
+resultado: O ambiente completo, com a API e o PostgreSQL, sobe com um único comando no Docker Compose.
+periodo: jun/2026 a jul/2026
 stack: [Java 17, Spring Boot 3, Spring Data JPA, PostgreSQL, JUnit, Mockito, Docker]
 repo: https://github.com/JoaoVitorMcz/task-manager-api
 ---
@@ -15,8 +15,8 @@ repo: https://github.com/JoaoVitorMcz/task-manager-api
 
 ## Decisões
 
-- **Camadas e SOLID.** A API segue uma arquitetura em camadas, com Clean Code e orientação a objetos.
-- **Dois bancos, um código.** H2 em memória no desenvolvimento e PostgreSQL no Docker Compose, sem mudar a aplicação.
+- **Camadas e SOLID.** Controller, Service e Repository, com Clean Code e orientação a objetos.
+- **Dois bancos, um código.** H2 em memória no desenvolvimento e PostgreSQL no Docker Compose, via Spring Data JPA, sem mudar a aplicação.
 - **Contrato documentado.** OpenAPI com Swagger UI para os cinco endpoints do CRUD de tarefas, com filtro por status.
 - **Erros previsíveis.** Validação na entrada e tratamento global de exceções.
 - **Testes de unidade.** JUnit 5 e Mockito.

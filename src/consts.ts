@@ -24,11 +24,14 @@ export const CV_PATH = "/curriculo-joao-vitor.pdf";
 
 /** Equipamento (stack) por categoria. As chaves são rótulos de `ui.ts`. */
 export const EQUIPAMENTO = [
-	{ categoria: "equip.linguagem", itens: ["TypeScript"] },
-	{ categoria: "equip.backend", itens: ["Node.js", "Express"] },
-	{ categoria: "equip.frontend", itens: ["React"] },
+	{ categoria: "equip.linguagem", itens: ["TypeScript", "JavaScript", "SQL"] },
+	{ categoria: "equip.backend", itens: ["Node.js", "Express", "Sequelize"] },
+	{ categoria: "equip.frontend", itens: ["React", "React Router"] },
 	{ categoria: "equip.banco", itens: ["PostgreSQL", "MySQL"] },
-	{ categoria: "equip.infra", itens: ["Docker"] },
+	{
+		categoria: "equip.infra",
+		itens: ["Docker", "Nginx", "Redis", "GitHub Actions"],
+	},
 	{ categoria: "equip.treino", itens: ["Java 17", "Spring Boot"] },
 ] as const;
 
