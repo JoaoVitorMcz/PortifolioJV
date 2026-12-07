@@ -19,7 +19,7 @@ export function personJsonLd(url: URL, jobTitle: string) {
 	};
 }
 
-/** Currículo em PDF, em public/. TODO(#11): o PDF chega na Issue de conteúdo. */
+/** Currículo em PDF, em public/. Sem telefone: confira antes de trocar o arquivo. */
 export const CV_PATH = "/curriculo-joao-vitor.pdf";
 
 /** Equipamento (stack) por categoria. As chaves são rótulos de `ui.ts`. */
