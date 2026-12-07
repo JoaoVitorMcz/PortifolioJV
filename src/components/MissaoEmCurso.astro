@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import type { Lang } from "../i18n/ui";
 import { useTranslations } from "../i18n/utils";
+import { slugDe } from "../lib/missoes";
 
 interface Props {
 	missao: CollectionEntry<"missoes">;
@@ -11,7 +12,7 @@ interface Props {
 const { missao, lang } = Astro.props;
 const { titulo, resumo, stack, repo, etapas } = missao.data;
 const t = useTranslations(lang);
-const id = `missao-${missao.id}`;
+const id = `missao-${slugDe(missao)}`;
 ---
 
 <article class="missao" aria-labelledby={id}>

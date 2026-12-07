@@ -1,0 +1,36 @@
+---
+titulo: PC Forge
+status: concluida
+ordem: 1
+resumo: Full stack e-commerce platform to configure and buy PCs, built as a pair.
+resultado: Evolved from a monolith into a three-microservice architecture.
+periodo: Feb/2026 to Nov/2026
+stack: [TypeScript, Node.js, React, MySQL, Redis, Docker]
+repo: https://github.com/JoaoVitorMcz/pcforge
+---
+
+## Problem
+
+An academic project built as a pair over two semesters: a complete online store, with catalog, cart, orders, payment and an admin panel, running entirely in containers. In the first stage we delivered the monolithic application; in the second, we evolved it into three microservices with isolated databases and event-based communication.
+
+In the first stage I worked mainly on the back end: I modeled the commercial domain in MySQL (customer, address, product, category, order and order item) with versioned migrations, and implemented authentication and authorization with JWT, image upload and the Mercado Pago integration. In the second, I was responsible for the documented architecture and the team's planning.
+
+## Decisions
+
+- **Separate services, separate databases.** The Store and Payments are Node.js services with Express 5 and TypeScript, each with its own MySQL 8. A third service, Notifications, keeps the event history in an isolated database.
+- **Events over Redis.** The services talk through Redis Pub/Sub. When a product changes, the Store publishes `produto.atualizado.v1` and the instances invalidate the product cache in Redis.
+- **Documented architecture.** C4 diagrams, a Context Map and bounded contexts, DDD aggregates, an ERD and ADRs, including the decision to split into three microservices. Also quality scenarios, SLOs with an observability plan and an incident runbook.
+- **A single entry point.** Nginx is the reverse proxy, with mandatory HTTPS and HSTS. The back end, payments and databases expose no ports to the host.
+- **Three levels of authorization.** Public route, authenticated user and administrator, with stateless JWT, bcrypt passwords and a middleware that ensures each customer only accesses their own data.
+- **Integrated payment.** Mercado Pago Checkout Pro, with payment confirmation in the dedicated service.
+- **Request tracing.** Every response carries the `X-Request-Id` header and produces one JSON log line, with no request body or tokens.
+- **Quality in the flow.** Integration tests with Jest and Supertest, end-to-end tests with Playwright and CI on GitHub Actions.
+- **Planning with Scrum.** Backlog in Jira refined with story points, Cynefin analysis, PM Canvas, a Definition of Done, versioned releases with tags and a changelog, and the card tracked in the branches.
+
+## What went wrong
+
+Stock was not deducted when an order was created. I put the order creation, the item inserts and the stock deduction in the same transaction and used an atomic update, which also prevents lost updates on simultaneous orders. An automated test covers the rule.
+
+## What I learned
+
+[What you take away from this project.]

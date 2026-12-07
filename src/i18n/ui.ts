@@ -27,7 +27,6 @@ const pt = {
 	"site.title": "João Vitor · Dev Full Stack",
 	"site.description":
 		"Portfólio de João Vitor Menezes Cortez, desenvolvedor full stack em TypeScript, Node.js e React.",
-	"home.placeholder": "Em construção. A ficha está sendo preenchida.",
 	"seo.ogImageAlt":
 		"João Vitor Menezes Cortez, dev full stack, em letras em blocos azul e branco sobre fundo escuro.",
 	"seo.jobTitle": "Desenvolvedor full stack",
@@ -79,6 +78,7 @@ const pt = {
 	"footer.privacidade": "Privacidade",
 	"footer.segredo": "Segredo",
 	"footer.pista": "Sete segmentos cinza no rodapé. Eles são uma porta.",
+	"footer.idioma": "Idioma",
 	"sobre.title": "Sobre mim",
 	"sobre.description":
 		"Trajetória, formação e vínculos de João Vitor Menezes Cortez, dev full stack.",
@@ -116,8 +116,6 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"site.title": "João Vitor · Full Stack Dev",
 		"site.description":
 			"Portfolio of João Vitor Menezes Cortez, full stack developer in TypeScript, Node.js and React.",
-		"home.placeholder":
-			"Under construction. The character sheet is being filled in.",
 		"seo.ogImageAlt":
 			"João Vitor Menezes Cortez, full stack dev, in sky-blue and white block letters on a dark background.",
 		"seo.jobTitle": "Full stack developer",
@@ -129,7 +127,7 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"hero.meta":
 			"Final year of Systems Analysis and Development · Campo Mourão, Brazil · Graduating Jul/2027",
 		"hero.ctaProjects": "See projects",
-		"hero.ctaCv": "Download résumé (PDF)",
+		"hero.ctaCv": "Download résumé (PDF, in Portuguese)",
 		"nav.label": "Sections",
 		"nav.missoes": "Quests",
 		"nav.missoes.common": "Projects",
@@ -164,12 +162,13 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"lore.langs": "Portuguese, native · English, intermediate",
 		"recrutar.title": "Recruit to the party",
 		"recrutar.email": "Email",
-		"recrutar.cv": "Résumé (PDF)",
+		"recrutar.cv": "Résumé (PDF, in Portuguese)",
 		"lore.more": "Full lore",
 		"footer.sobre": "About me",
 		"footer.privacidade": "Privacy",
 		"footer.segredo": "Secret",
 		"footer.pista": "Seven grey segments in the footer. They are a door.",
+		"footer.idioma": "Language",
 		"sobre.title": "About me",
 		"sobre.description":
 			"Background, education and community of João Vitor Menezes Cortez, full stack dev.",

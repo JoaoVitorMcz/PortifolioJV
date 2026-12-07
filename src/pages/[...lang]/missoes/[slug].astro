@@ -1,33 +1,40 @@
 ---
-import { getCollection, render } from "astro:content";
-import { useTranslations } from "../../i18n/utils";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import { render } from "astro:content";
+import {
+	getLocalizedPath,
+	langPaths,
+	useTranslations,
+} from "../../../i18n/utils";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getMissoes, slugDe } from "../../../lib/missoes";
 
 // Só as missões concluídas têm estudo de caso; as em curso levam ao repositório.
 export async function getStaticPaths() {
-	const missoes = await getCollection(
-		"missoes",
-		(m) => m.data.status === "concluida",
+	const rotas = await Promise.all(
+		langPaths().map(async ({ params, props }) =>
+			(await getMissoes(props.lang))
+				.filter((m) => m.data.status === "concluida")
+				.map((missao) => ({
+					params: { ...params, slug: slugDe(missao) },
+					props: { ...props, missao },
+				})),
+		),
 	);
-	return missoes.map((missao) => ({
-		params: { slug: missao.id },
-		props: { missao },
-	}));
+	return rotas.flat();
 }
 
-const { missao } = Astro.props;
+const { missao, lang } = Astro.props;
 const { titulo, resumo, resultado, periodo, stack, repo } = missao.data;
 const { Content } = await render(missao);
-const t = useTranslations("pt");
+const t = useTranslations(lang);
 ---
 
 <BaseLayout
 	title={`${titulo} · ${t("site.title")}`}
 	description={resumo}
-	translated={false}
 >
 	<main id="conteudo" class="wrap estudo">
-		<a class="voltar" href="/#missoes">{t("missao.back")}</a>
+		<a class="voltar" href={`${getLocalizedPath("/", lang)}#missoes`}>{t("missao.back")}</a>
 
 		<header class="topo">
 			<p class="label tag">{t("missao.doneTag")}</p>

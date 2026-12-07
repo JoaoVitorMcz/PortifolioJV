@@ -19,3 +19,14 @@ export function useTranslations(lang: Lang) {
 	return (key: keyof (typeof ui)[Lang]) =>
 		ui[lang][key] ?? ui[defaultLang][key];
 }
+
+/**
+ * Rotas de `src/pages/[...lang]/`: o português na raiz (`lang` vazio) e os
+ * outros idiomas com prefixo, como `/en/`.
+ */
+export function langPaths() {
+	return (Object.keys(languages) as Lang[]).map((lang) => ({
+		params: { lang: lang === defaultLang ? undefined : lang },
+		props: { lang },
+	}));
+}
