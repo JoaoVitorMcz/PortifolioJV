@@ -47,6 +47,21 @@ const espessuras = [2.2, 1.5, 1.1, 0.8, 0.6, 0.5];
 		color: var(--color-sky);
 		opacity: var(--lichtenberg-brilho);
 		pointer-events: none;
+		/* Camada própria na transição: fica por cima da cortina. */
+		view-transition-name: lichtenberg;
+		transition:
+			opacity 0.9s ease-out,
+			color 0.9s ease-out;
+	}
+
+	/* Acende durante a transição de página e se apaga devagar depois. */
+	:global(html:active-view-transition) .lichtenberg {
+		--lichtenberg-brilho: 0.9;
+		color: var(--color-white);
+	}
+
+	:global(::view-transition-group(lichtenberg)) {
+		animation-duration: 0.55s;
 	}
 
 	@media (max-width: 47.99rem) {
