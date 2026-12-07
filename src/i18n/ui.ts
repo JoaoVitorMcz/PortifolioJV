@@ -127,7 +127,7 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"hero.meta":
 			"Final year of Systems Analysis and Development · Campo Mourão, Brazil · Graduating Jul/2027",
 		"hero.ctaProjects": "See projects",
-		"hero.ctaCv": "Download résumé (PDF, in Portuguese)",
+		"hero.ctaCv": "Download résumé (PDF)",
 		"nav.label": "Sections",
 		"nav.missoes": "Quests",
 		"nav.missoes.common": "Projects",
@@ -162,7 +162,7 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"lore.langs": "Portuguese, native · English, intermediate",
 		"recrutar.title": "Recruit to the party",
 		"recrutar.email": "Email",
-		"recrutar.cv": "Résumé (PDF, in Portuguese)",
+		"recrutar.cv": "Résumé (PDF)",
 		"lore.more": "Full lore",
 		"footer.sobre": "About me",
 		"footer.privacidade": "Privacy",

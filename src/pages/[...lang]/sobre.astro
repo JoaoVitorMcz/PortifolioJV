@@ -27,7 +27,7 @@ const t = useTranslations(Astro.props.lang);
 	<h2>{t("sobre.idiomas")}</h2>
 	<p>{t("lore.langs")}</p>
 
-	<a class="btn btn-primary cv" href={CV_PATH} download>{t("hero.ctaCv")}</a>
+	<a class="btn btn-primary cv" href={CV_PATH[Astro.props.lang]} download>{t("hero.ctaCv")}</a>
 </PaginaSimples>
 
 <style>

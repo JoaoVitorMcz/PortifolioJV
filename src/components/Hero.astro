@@ -55,7 +55,7 @@ const menu = [
 		<p class="meta">{t("hero.meta")}</p>
 		<div class="ctas">
 			<a class="cta cta-primaria" href="#missoes">{t("hero.ctaProjects")}</a>
-			<a class="cta" href={CV_PATH} download>{t("hero.ctaCv")}</a>
+			<a class="cta" href={CV_PATH[Astro.props.lang]} download>{t("hero.ctaCv")}</a>
 		</div>
 	</div>
 
