@@ -1,3 +1,4 @@
+import type { Lang } from "./i18n/ui";
 /** Dados públicos do João. Só e-mail, GitHub e LinkedIn: nada além disso. */
 export const PERSON = {
 	name: "João Vitor Menezes Cortez",
@@ -19,8 +20,11 @@ export function personJsonLd(url: URL, jobTitle: string) {
 	};
 }
 
-/** Currículo em PDF, em public/. Sem telefone: confira antes de trocar o arquivo. */
-export const CV_PATH = "/curriculo-joao-vitor.pdf";
+/** Currículo em PDF por idioma, em public/. Sem telefone: confira antes de trocar o arquivo. */
+export const CV_PATH: Record<Lang, string> = {
+	pt: "/curriculo-joao-vitor.pdf",
+	en: "/resume-joao-vitor.pdf",
+};
 
 /** Equipamento (stack) por categoria. As chaves são rótulos de `ui.ts`. */
 export const EQUIPAMENTO = [
