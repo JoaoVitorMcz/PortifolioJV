@@ -78,6 +78,7 @@ const pt = {
 	"footer.sobre": "Sobre mim",
 	"footer.privacidade": "Privacidade",
 	"footer.segredo": "Segredo",
+	"footer.pista": "Sete segmentos cinza no rodapé. Eles são uma porta.",
 	"sobre.title": "Sobre mim",
 	"sobre.description":
 		"Trajetória, formação e vínculos de João Vitor Menezes Cortez, dev full stack.",
@@ -168,6 +169,7 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"footer.sobre": "About me",
 		"footer.privacidade": "Privacy",
 		"footer.segredo": "Secret",
+		"footer.pista": "Seven grey segments in the footer. They are a door.",
 		"sobre.title": "About me",
 		"sobre.description":
 			"Background, education and community of João Vitor Menezes Cortez, full stack dev.",

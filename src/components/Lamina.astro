@@ -1,0 +1,304 @@
+---
+/*
+ * A lâmina partida do Jon: empunhadura e sete segmentos. Ela é o mostrador:
+ * a cor e o alinhamento dos segmentos dizem em que estado os sete estão.
+ *
+ * - sequencia: o Coro piscando e assentando no Original (cabeçalho).
+ * - coro, rendo, original: estados parados, para a legenda.
+ */
+interface Props {
+	estado: "sequencia" | "coro" | "rendo" | "original";
+	/** Descrição para leitores de tela. Sem ela, a lâmina é decorativa. */
+	label?: string;
+}
+
+const { estado, label } = Astro.props;
+
+const CORES = [
+	"#B388FF",
+	"#7B1518",
+	"#D4AF37",
+	"#A855F7",
+	"#4FC3F7",
+	"#E3F2FD",
+	"#BFDFEF",
+];
+
+const BRANCO = "#FFFFFF";
+const passo = 118;
+const segmentos = CORES.map((cor, i) => {
+	const x = 175 + i * passo;
+	const ponta = i === 6;
+	return {
+		cor,
+		pontos: ponta
+			? `${x},40 ${x + 110},40 ${x + 156},58 ${x + 110},72 ${x},72`
+			: `${x},40 ${x + 110},40 ${x + 110},72 ${x},72`,
+		x1: x + 2,
+		x2: ponta ? x + 148 : x + 108,
+	};
+});
+const juncoes = Array.from({ length: 6 }, (_, i) => 289 + i * passo);
+
+// Coro parado: dois segmentos fora de linha, cores alternando, junções trocadas.
+const coroDesvio: Record<number, number> = { 2: -10, 5: 12 };
+const coroJuncao = [
+	[CORES[0], 0.4],
+	[CORES[3], 0.9],
+	[CORES[6], 0.4],
+	[CORES[2], 0.9],
+	[CORES[5], 0.4],
+	[CORES[1], 0.9],
+] as const;
+// Rendō: quem recusou deixa o segmento escuro (aqui, o quarto).
+const rendoApagado = 3;
+---
+
+<svg
+	class:list={["lamina", estado]}
+	viewBox="0 0 1050 110"
+	role={label ? "img" : undefined}
+	aria-label={label}
+	aria-hidden={label ? undefined : "true"}
+	focusable="false"
+>
+	<rect
+		x="20"
+		y="44"
+		width="138"
+		height="24"
+		fill="#151C24"
+		stroke="#2A3540"
+		stroke-width="2"></rect>
+	<path
+		d="M36 44 50 68M56 44 70 68M76 44 90 68M96 44 110 68M116 44 130 68M136 44 150 68"
+		stroke="#2A3540"
+		stroke-width="3"></path>
+	<path
+		d="M158 30 Q166 24 172 30 L172 82 Q166 88 158 82 Z"
+		fill="#151C24"
+		stroke="#3A4754"
+		stroke-width="2"></path>
+	{
+		segmentos.map((s, i) => (
+			<g
+				class={`s s${i}`}
+				transform={
+					estado === "coro" && coroDesvio[i]
+						? `translate(0 ${coroDesvio[i]})`
+						: undefined
+				}
+			>
+				<polygon
+					points={s.pontos}
+					fill="#151C24"
+					stroke="#2A3540"
+					stroke-width="2"
+				/>
+				{estado === "sequencia" && (
+					<>
+						<line class={`c c${i}`} x1={s.x1} y1="70" x2={s.x2} y2="70" stroke={s.cor} />
+						<line class="w" x1={s.x1} y1="70" x2={s.x2} y2="70" stroke={BRANCO} />
+					</>
+				)}
+				{estado === "coro" && (
+					<line x1={s.x1} y1="70" x2={s.x2} y2="70" stroke={s.cor} opacity={i % 2 ? 0.35 : 1} />
+				)}
+				{estado === "rendo" && i !== rendoApagado && (
+					<line x1={s.x1} y1="70" x2={s.x2} y2="70" stroke={s.cor} opacity="0.9" />
+				)}
+				{estado === "original" && (
+					<line x1={s.x1} y1="70" x2={s.x2} y2="70" stroke={BRANCO} />
+				)}
+			</g>
+		))
+	}
+	{
+		estado !== "rendo" &&
+			juncoes.map((x, i) => (
+				<line
+					class="j"
+					x1={x}
+					y1="38"
+					x2={x}
+					y2="74"
+					stroke={estado === "coro" ? coroJuncao[i][0] : BRANCO}
+					opacity={estado === "coro" ? coroJuncao[i][1] : undefined}
+				/>
+			))
+	}
+</svg>
+
+<style>
+	.lamina {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	line {
+		stroke-width: 4;
+	}
+
+	.j {
+		stroke-width: 3;
+	}
+
+	/*
+	 * Sequência: cada cor pisca no próprio ritmo (o Coro), os segmentos 3 e 6
+	 * saltam de volta para a linha, e o branco do Original assenta por cima.
+	 */
+	@media (prefers-reduced-motion: no-preference) {
+		.c {
+			animation: linear both;
+		}
+
+		.c0 {
+			animation-name: c0;
+			animation-duration: 2.35s;
+		}
+		.c1 {
+			animation-name: c1;
+			animation-duration: 2.67s;
+		}
+		.c2 {
+			animation-name: c2;
+			animation-duration: 2.99s;
+		}
+		.c3 {
+			animation-name: c3;
+			animation-duration: 3.31s;
+		}
+		.c4 {
+			animation-name: c4;
+			animation-duration: 3.63s;
+		}
+		.c5 {
+			animation-name: c5;
+			animation-duration: 3.95s;
+		}
+		.c6 {
+			animation-name: c6;
+			animation-duration: 4.27s;
+		}
+
+		.sequencia .s2 {
+			animation: s2 2s steps(1, end) both;
+		}
+		.sequencia .s5 {
+			animation: s5 2s steps(1, end) both;
+		}
+
+		.sequencia .w,
+		.sequencia .j {
+			animation: branco 5.24s ease-out both;
+		}
+	}
+
+	@keyframes c0 {
+		0% { opacity: 0; }
+		7.7% { opacity: 1; }
+		15.3% { opacity: 0; }
+		23% { opacity: 1; }
+		30.6% { opacity: 0; }
+		38.3% { opacity: 1; }
+		46% { opacity: 0; }
+		53.6% { opacity: 1; }
+		61.3% { opacity: 0; }
+		76.6%, 89.4% { opacity: 0.12; }
+		100% { opacity: 1; }
+	}
+	@keyframes c1 {
+		0% { opacity: 0; }
+		1.9% { opacity: 1; }
+		8.6% { opacity: 0; }
+		15.4% { opacity: 1; }
+		22.1% { opacity: 0; }
+		28.8% { opacity: 1; }
+		35.6% { opacity: 0; }
+		42.3% { opacity: 1; }
+		49.1% { opacity: 0; }
+		55.8% { opacity: 1; }
+		67.4%, 90.6% { opacity: 0.12; }
+		100% { opacity: 1; }
+	}
+	@keyframes c2 {
+		0%, 3.3% { opacity: 0; }
+		9.4% { opacity: 1; }
+		15.4% { opacity: 0; }
+		21.4% { opacity: 1; }
+		27.4% { opacity: 0; }
+		33.4% { opacity: 1; }
+		39.5% { opacity: 0; }
+		45.5% { opacity: 1; }
+		51.5% { opacity: 0; }
+		60.2%, 91.6% { opacity: 0.12; }
+		100% { opacity: 1; }
+	}
+	@keyframes c3 {
+		0% { opacity: 0; }
+		4.5% { opacity: 1; }
+		10% { opacity: 0; }
+		15.4% { opacity: 1; }
+		20.8% { opacity: 0; }
+		26.3% { opacity: 1; }
+		31.7% { opacity: 0; }
+		37.2% { opacity: 1; }
+		42.6% { opacity: 0; }
+		48% { opacity: 1; }
+		54.4%, 92.4% { opacity: 0.12; }
+		100% { opacity: 1; }
+	}
+	@keyframes c4 {
+		0%, 5.5% { opacity: 0; }
+		10.5% { opacity: 1; }
+		15.4% { opacity: 0; }
+		20.4% { opacity: 1; }
+		25.3% { opacity: 0; }
+		30.3% { opacity: 1; }
+		35.3% { opacity: 0; }
+		40.2% { opacity: 1; }
+		45.2% { opacity: 0; }
+		49.6%, 93.1% { opacity: 0.12; }
+		100% { opacity: 1; }
+	}
+	@keyframes c5 {
+		0% { opacity: 0; }
+		6.3% { opacity: 1; }
+		10.9% { opacity: 0; }
+		15.4% { opacity: 1; }
+		20% { opacity: 0; }
+		24.6% { opacity: 1; }
+		29.1% { opacity: 0; }
+		33.7% { opacity: 1; }
+		38.2% { opacity: 0; }
+		42.8% { opacity: 1; }
+		45.6%, 93.7% { opacity: 0.12; }
+		100% { opacity: 1; }
+	}
+	@keyframes c6 {
+		0%, 7% { opacity: 0; }
+		11.2% { opacity: 1; }
+		15.5% { opacity: 0; }
+		19.7% { opacity: 1; }
+		23.9% { opacity: 0; }
+		28.1% { opacity: 1; }
+		32.3% { opacity: 0; }
+		36.5% { opacity: 1; }
+		40.7% { opacity: 0; }
+		42.2%, 94.1% { opacity: 0.12; }
+		100% { opacity: 1; }
+	}
+	@keyframes s2 {
+		0%, 90% { transform: translateY(-10px); }
+		100% { transform: none; }
+	}
+	@keyframes s5 {
+		0%, 90% { transform: translateY(12px); }
+		100% { transform: none; }
+	}
+	@keyframes branco {
+		0%, 90% { opacity: 0; }
+		100% { opacity: 1; }
+	}
+</style>

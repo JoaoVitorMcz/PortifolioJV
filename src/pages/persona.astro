@@ -1,0 +1,496 @@
+---
+/*
+ * Página secreta do Jon (E2). Só a camada pública da lore. Fora do sitemap
+ * (astro.config) e com noindex. É a única página com as cores dos fragmentos.
+ * O texto é conteúdo da lore, só em português, por isso mora aqui e não no ui.ts.
+ */
+import Lamina from "../components/Lamina.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const fragmentos = [
+	{
+		n: "I",
+		papel: "O núcleo",
+		nome: "Kuroto",
+		kanji: "雷神の玄人",
+		cor: "#B388FF",
+		dominio: "Eletricidade direta",
+		ancora: "Empunhadura da nodachi",
+		titulo: "“O espadachim cansado”",
+	},
+	{
+		n: "II",
+		papel: "O visceral",
+		nome: "Tetsumyō",
+		kanji: "鉄冥",
+		cor: "#7B1518",
+		// O vinho não tem contraste para texto: o rótulo usa um tom mais claro.
+		corTexto: "#E0636A",
+		dominio: "Bioeletromagnetismo, o ferro no sangue",
+		ancora: "Kusarigama",
+		titulo: "O Oni Vermelho",
+	},
+	{
+		n: "III",
+		papel: "A força",
+		nome: "Kyokusei",
+		kanji: "極性",
+		cor: "#D4AF37",
+		dominio: "Atração, repulsão, gravidade",
+		ancora: "Kanabō",
+		titulo: "O Santo da Arena",
+	},
+	{
+		n: "IV",
+		papel: "O maluco",
+		nome: "Shidenrei",
+		kanji: "紫電霊",
+		cor: "#A855F7",
+		corTexto: "#C38BFA",
+		dominio: "Impulsos neurais",
+		ancora: "Agulhas",
+		titulo: "O Costureiro",
+	},
+	{
+		n: "V",
+		papel: "A tempestade",
+		nome: "Arashi",
+		kanji: "嵐の蒼天",
+		cor: "#4FC3F7",
+		dominio: "Ionização atmosférica",
+		ancora: "Tantō (que nunca usa) e braçadeiras elétricas",
+		titulo: "O Menino da Tempestade",
+	},
+	{
+		n: "VI",
+		papel: "O estrategista",
+		nome: "Shizukai",
+		kanji: "静界",
+		cor: "#E3F2FD",
+		dominio: "Campo estático, construtos",
+		ancora: "Relógio de bolso",
+		titulo: "O Armador",
+	},
+	{
+		n: "VII",
+		papel: "O sensor",
+		nome: "Meikō",
+		kanji: "冥光",
+		cor: "#BFDFEF",
+		dominio: "Percepção de campo",
+		ancora: "Sino",
+		titulo: "“Tem algo que escuta ali”",
+	},
+];
+
+const estados = [
+	{
+		estado: "coro",
+		nome: "Coro",
+		label: "Lâmina no Coro: cores piscando e segmentos desalinhados",
+		texto:
+			"Os sete sem harmonia. As cores piscam separadas e a montagem falha: segmentos fora de linha.",
+	},
+	{
+		estado: "rendo",
+		nome: "Rendō",
+		label:
+			"Lâmina no Rendō: segmentos acesos nas cores dos fragmentos, um apagado",
+		texto:
+			"Um fio de cada um, em circuito. Cada segmento acende na cor do seu fragmento; quem recusou deixa o seu escuro.",
+	},
+	{
+		estado: "original",
+		nome: "O Original",
+		label: "Lâmina do Original: junções em branco contínuo",
+		texto:
+			"Os sete em harmonia. As junções viram um veio de luz contínuo, branco.",
+	},
+] as const;
+---
+
+<BaseLayout
+	title="Persona: Jon · João Vitor"
+	description="Página secreta: o Jon, personagem original do João, e os sete fragmentos."
+	noindex
+	translated={false}
+>
+	<main id="conteudo" class="wrap persona">
+		<header class="topo">
+			<p class="label">Você achou a porta escondida</p>
+			<h1 aria-label="Persona: Jon">
+				<span aria-hidden="true" class="h-persona">Persona</span>
+				<span aria-hidden="true" class="h-jon">Jon</span>
+			</h1>
+			<p class="resumo">
+				Personagem original meu. Um homem cuja alma se partiu em sete fragmentos,
+				cada um com personalidade, especialização elétrica e objeto-âncora
+				próprios. A nodachi quebrou junto, em sete segmentos, e ele a remonta
+				com eletricidade. Quando os sete brigam, a lâmina falha.
+			</p>
+			<div class="lamina-topo">
+				<Lamina
+					estado="sequencia"
+					label="A lâmina de sete segmentos: as cores piscam separadas e assentam em branco"
+				/>
+			</div>
+		</header>
+
+		<section aria-labelledby="frag" class="fragmentos">
+			<h2 id="frag" class="titulo-secao">
+				Os sete segmentos <span class="traco" aria-hidden="true"></span>
+			</h2>
+			<ol role="list">
+				{
+					fragmentos.map((f, i) => (
+						<li class="frag" style={`--i: ${i}; --cor: ${f.cor}`}>
+							<span class="barra" aria-hidden="true" />
+							<span class="quem">
+								<span class="label" style={`color: ${f.corTexto ?? f.cor}`}>
+									{f.n} · {f.papel}
+								</span>
+								<span class="nomes">
+									<span class="nome">{f.nome}</span>
+									<span class="kanji" lang="ja">
+										{f.kanji}
+									</span>
+								</span>
+							</span>
+							<span class="poder">
+								<span>{f.dominio}</span>
+								<span class="ancora">Âncora: {f.ancora}</span>
+							</span>
+							<span class="apelido">{f.titulo}</span>
+						</li>
+					))
+				}
+				<li class="frag original" style="--i: 6">
+					<span class="barra" aria-hidden="true"></span>
+					<span class="quem">
+						<span class="label">Os sete em harmonia</span>
+						<span class="nome">O Original</span>
+					</span>
+					<span class="poder">
+						<span>O Jon inteiro. Remendado, com as emendas à mostra.</span>
+						<span>Âncora: a nagamaki</span>
+					</span>
+					<span class="apelido">O Homem de Sete Rostos</span>
+				</li>
+			</ol>
+		</section>
+
+		<section aria-labelledby="ler" class="ler">
+			<h2 id="ler" class="titulo-secao">Como ler a lâmina</h2>
+			<p class="intro">
+				Olhos, cabelo e roupa dizem quem está. A lâmina diz como eles estão. Um
+				fragmento por vez; dois ao mesmo tempo é Sobreposição.
+			</p>
+			<div class="estados">
+				{
+					estados.map((e) => (
+						<figure>
+							<Lamina estado={e.estado} label={e.label} />
+							<figcaption>
+								<span class="estado-nome">{e.nome}</span>
+								<span>{e.texto}</span>
+							</figcaption>
+						</figure>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="fim">
+			<div>
+				<p>As sete cores somadas dão branco.</p>
+				<p class="fala">“Tô de pé.”</p>
+			</div>
+			<a class="voltar" href="/">Voltar ao portfólio</a>
+		</section>
+	</main>
+</BaseLayout>
+
+<style>
+	.persona {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-section);
+		padding-block: var(--space-section);
+	}
+
+	.topo {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+	}
+
+	.topo > .label {
+		color: var(--color-text-muted);
+	}
+
+	h1 {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: var(--space-3);
+		font-weight: 900;
+		line-height: 0.9;
+		text-transform: uppercase;
+	}
+
+	.h-persona {
+		font-size: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+	}
+
+	.h-jon {
+		padding: 0 0.15em;
+		background: #fff;
+		color: var(--color-bg);
+		font-size: clamp(5rem, 3rem + 8vw, 10rem);
+		transform: skewX(-10deg) rotate(-3deg);
+	}
+
+	.resumo {
+		max-width: 42rem;
+		font-size: var(--text-lg);
+		line-height: 1.6;
+	}
+
+	.lamina-topo {
+		margin-top: var(--space-3);
+		transform: rotate(-4deg);
+	}
+
+	/* Fragmentos: cada linha um pouco mais à direita, como degraus. */
+	.titulo-secao {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		margin-bottom: var(--space-4);
+		font-size: var(--text-xl);
+		text-transform: uppercase;
+	}
+
+	.traco {
+		flex: 1;
+		height: 4px;
+		background: var(--color-white);
+		transform: skewX(-30deg);
+	}
+
+	.fragmentos ol {
+		display: grid;
+		gap: var(--space-2);
+		padding: 0;
+		list-style: none;
+	}
+
+	/* No celular, a barra de cor ocupa a altura toda à esquerda do texto. */
+	.frag {
+		display: grid;
+		grid-template-columns: 0.5rem minmax(0, 1fr);
+		align-items: center;
+		gap: var(--space-2) var(--space-4);
+		margin-left: calc(var(--i) * clamp(0px, 1.5vw, 1.75rem));
+		padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4);
+		background: #10161d;
+		clip-path: polygon(0 0, 100% 0, 98.5% 100%, 0 100%);
+	}
+
+	.barra {
+		grid-row: span 3;
+		align-self: stretch;
+		min-height: 3.5rem;
+		background: var(--cor);
+	}
+
+	.quem {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	@media (min-width: 60rem) {
+		.frag {
+			grid-template-columns: 1.125rem minmax(13.75rem, 19rem) 1fr 14rem;
+			gap: var(--space-5);
+		}
+
+		.barra {
+			grid-row: auto;
+			align-self: center;
+			transform: skewX(-14deg);
+		}
+	}
+
+	.nomes {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--space-3);
+	}
+
+	.nome {
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+		font-style: italic;
+		font-weight: 900;
+		line-height: 1;
+		text-transform: uppercase;
+	}
+
+	.kanji {
+		color: #b8c4cf;
+		font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+		font-size: var(--text-lg);
+		font-weight: 900;
+	}
+
+	.poder {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		font-size: var(--text-sm);
+	}
+
+	.ancora {
+		color: var(--color-text-muted);
+	}
+
+	.apelido {
+		color: #b8c4cf;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 700;
+	}
+
+	.frag.original {
+		margin-top: var(--space-2);
+		background: #fff;
+		color: var(--color-bg);
+	}
+
+	.original .barra {
+		background: var(--color-bg);
+	}
+
+	.original .label,
+	.original .apelido {
+		color: var(--color-bg);
+	}
+
+	/* Como ler a lâmina */
+	.ler {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+	}
+
+	.ler .titulo-secao {
+		margin-bottom: 0;
+	}
+
+	.intro {
+		max-width: 40rem;
+		color: #b8c4cf;
+	}
+
+	.estados {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-5);
+	}
+
+	figure {
+		display: flex;
+		flex: 1 1 18rem;
+		flex-direction: column;
+		gap: var(--space-3);
+		min-width: 0;
+		margin: 0;
+	}
+
+	figcaption {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		color: #b8c4cf;
+		font-size: var(--text-sm);
+		line-height: 1.5;
+	}
+
+	.estado-nome {
+		color: var(--color-white);
+		font-family: var(--font-display);
+		font-size: var(--text-lg);
+		font-style: italic;
+		font-weight: 900;
+		text-transform: uppercase;
+	}
+
+	/* Fecho */
+	.fim {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--space-4);
+		padding-top: var(--space-5);
+		border-top: 1px solid var(--color-line);
+	}
+
+	.fim p:first-child {
+		color: #b8c4cf;
+	}
+
+	.fala {
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+		font-style: italic;
+		font-weight: 900;
+		text-transform: uppercase;
+	}
+
+	.voltar {
+		padding: var(--space-3) var(--space-4);
+		background: var(--color-sky);
+		color: var(--color-on-sky);
+		font-weight: 700;
+		text-decoration: none;
+		transform: skewX(-14deg);
+	}
+
+	.voltar:hover,
+	.voltar:focus-visible,
+	.voltar:active {
+		background: var(--color-white);
+		color: var(--color-on-white);
+	}
+
+	/*
+	 * A porta secreta acende a Lichtenberg: pálida enquanto o Coro pisca,
+	 * branca quando a lâmina assenta no Original.
+	 */
+	:global(html .lichtenberg[class]) {
+		--lichtenberg-brilho: 0.3;
+		color: #fff;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html .lichtenberg[class]) {
+			animation: acende 5.54s ease-out both;
+		}
+	}
+
+	@keyframes acende {
+		0%,
+		86% {
+			opacity: 0.12;
+			color: var(--color-gray);
+		}
+		100% {
+			opacity: 0.3;
+			color: #fff;
+		}
+	}
+</style>

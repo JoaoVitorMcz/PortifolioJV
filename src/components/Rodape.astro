@@ -11,10 +11,26 @@ const t = useTranslations(getLangFromUrl(Astro.url));
 		<li><a href="/privacidade/">{t("footer.privacidade")}</a></li>
 	</ul>
 	<!-- Porta secreta: os sete segmentos da lâmina partida do Jon. -->
-	<a class="porta" href="/persona/" aria-label={t("footer.segredo")}>
+	<a
+		class="porta"
+		href="/persona/"
+		aria-label={t("footer.segredo")}
+		data-pista={t("footer.pista")}
+	>
 		{Array.from({ length: 7 }, () => <span aria-hidden="true" />)}
 	</a>
 </footer>
+
+<script>
+	// Pista para quem abre o console: leva até a porta secreta.
+	const porta = document.querySelector<HTMLElement>(".porta");
+	if (porta?.dataset.pista && !location.pathname.startsWith("/persona")) {
+		console.info(
+			`%c${porta.dataset.pista}`,
+			"color: #4FC3F7; font: italic 700 14px sans-serif",
+		);
+	}
+</script>
 
 <style>
 	.rodape {
