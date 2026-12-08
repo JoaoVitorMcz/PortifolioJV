@@ -3,8 +3,8 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 
-// TODO(#5): trocar pela URL gerada na Vercel
-const SITE = "https://portifoliojv.vercel.app";
+// URL de produção na Vercel. Com domínio próprio, troque só aqui.
+const SITE = "https://portifolio-jv-kappa.vercel.app";
 
 export default defineConfig({
 	site: SITE,
