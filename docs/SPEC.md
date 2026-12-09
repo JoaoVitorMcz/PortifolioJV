@@ -26,7 +26,7 @@ Linguagem de Persona (diagonais, contraste, tipografia como gráfico) com cor e 
 | Cinza de apoio | `#8FA1B1` | Rótulos e texto secundário                           |
 
 - **Contraste:** texto sobre azul-céu é sempre escuro. Vermelho nunca em texto.
-- **Tipografia:** Jost em itálico pesado e inclinada nos títulos (parente livre do Futura), Archivo no corpo, IBM Plex Mono nos rótulos. Todas OFL, servidas localmente.
+- **Tipografia:** Jost em itálico pesado e inclinada nos títulos (parente livre do Futura), Archivo no corpo, IBM Plex Mono só em código e em dado do Git (data do último commit); rótulos em Archivo, nunca mono. Todas OFL, servidas localmente.
 - **Títulos em blocos:** letras e palavras em blocos alternados com tamanhos e rotações diferentes. O caos fica no hero e no menu; o conteúdo longo fica calmo.
 - **Lichtenberg:** raio ramificado gerado no build com seed fixa, do lado esquerdo, pálido em repouso; acende na transição de página e na porta secreta.
 - **Sete segmentos:** a lâmina partida do Jon, usada como detalhe e como porta secreta.

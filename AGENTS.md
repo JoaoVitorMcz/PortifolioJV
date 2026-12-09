@@ -60,7 +60,7 @@ npm run ci       # o mesmo que o CI roda
 
 - **Contraste:** texto sobre azul-céu é **sempre escuro** (`#0A0F14`, ~9,6:1). Texto branco sobre o azul reprova (~1,9:1). Texto comum precisa de 4,5:1 no mínimo.
 - **Regra do vermelho:** um detalhe vermelho por tela, nunca do mesmo jeito, e nunca em texto pequeno (~3,2:1 sobre o fundo). A regra vem da lore do Jon: o vermelho da jaqueta da velha está sempre presente em alguma peça dele, nunca igual.
-- **Tipografia:** Jost em itálico pesado e inclinada nos títulos; Archivo no corpo; IBM Plex Mono nos rótulos. Todas OFL, servidas localmente.
+- **Tipografia:** Jost em itálico pesado e inclinada nos títulos; Archivo no corpo; IBM Plex Mono só em código e em dado do Git (data do último commit); rótulos em Archivo, nunca mono. Todas OFL, servidas localmente.
 - **Títulos em blocos:** letras e palavras em blocos alternados (branco, azul, contorno) com tamanhos e rotações diferentes. O caos fica no hero e no menu; texto longo fica calmo.
 - **Figura de Lichtenberg:** gerada no build com seed fixa, em SVG, do lado esquerdo, pálida em repouso; acende só na transição de página e na porta secreta.
 - **Termos duplos:** todo termo de RPG vem com o termo comum (Missões / projetos, Equipamento / stack, Lore / sobre mim, Recrutar / contato).

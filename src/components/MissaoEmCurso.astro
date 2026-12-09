@@ -114,19 +114,40 @@ const dataFormatada =
 		align-items: baseline;
 	}
 
+	/* Feito, Agora, Próximo: etiquetas inclinadas; o Agora acende em azul. */
+	.etapas dt {
+		justify-self: start;
+		padding: 0.15em 0.6em;
+		background: var(--color-white);
+		color: var(--color-on-white);
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 800;
+		letter-spacing: 0.02em;
+		transform: skewX(-12deg);
+	}
+
+	.etapas div:nth-child(2) dt {
+		background: var(--color-sky);
+		color: var(--color-on-sky);
+	}
+
 	.stack {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-3);
+		gap: var(--space-1) var(--space-2);
 		padding: 0;
 		list-style: none;
-		font-family: var(--font-mono);
 		font-size: var(--text-sm);
 		color: var(--color-text-muted);
 	}
 
+	/* Único rótulo em mono: é um dado vindo do Git. */
 	.ultimo {
 		margin-top: auto;
+		font-family: var(--font-mono);
+		font-weight: 500;
+		letter-spacing: 0.1em;
 		color: var(--color-text-muted);
 	}
 
