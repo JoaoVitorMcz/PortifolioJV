@@ -8,6 +8,8 @@ const SITE = "https://portifolio-jv-kappa.vercel.app";
 
 export default defineConfig({
 	site: SITE,
+	// A página secreta saiu de /persona (marca da Atlus e fácil de chutar).
+	redirects: { "/persona": "/02/" },
 	// Fontes OFL baixadas no build e servidas pelo próprio site (nada de CDN externa).
 	fonts: [
 		{
@@ -47,8 +49,8 @@ export default defineConfig({
 	integrations: [
 		mdx(),
 		sitemap({
-			// Fora do sitemap: a página secreta.
-			filter: (page) => !page.includes("/persona"),
+			// Fora do sitemap: a página secreta e o redirect antigo dela.
+			filter: (page) => !/\/(02|persona)\/$/.test(page),
 			i18n: {
 				defaultLocale: "pt",
 				locales: { pt: "pt-BR", en: "en" },

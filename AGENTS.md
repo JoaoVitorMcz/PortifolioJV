@@ -70,7 +70,7 @@ npm run test:e2e # Playwright no build (rode o build antes; usa o Chrome instala
 
 Gradientes, roxo com preto, cores neon ou pastel genéricas, emojis, travessões no texto (use vírgula ou dois-pontos), ícones genéricos de biblioteca, bento grid, três cards iguais em fileira, pílulas genéricas ("New", "AI-Powered"), depoimentos falsos, porcentagem de habilidade, orbes, grades de pontinhos, "não é X, é Y", fonte ou asset da Atlus (Persona é referência, não fonte).
 
-**Exceção:** a página secreta `/persona` usa as cores canônicas dos fragmentos do Jon, incluindo roxos (Kuroto `#B388FF`, Shidenrei `#A855F7`). Ela é a única exceção.
+**Exceção:** a página secreta `/02` usa as cores canônicas dos fragmentos do Jon, incluindo roxos (Kuroto `#B388FF`, Shidenrei `#A855F7`). Ela é a única exceção.
 
 ## Animação e movimento
 
@@ -88,7 +88,7 @@ Gradientes, roxo com preto, cores neon ou pastel genéricas, emojis, travessões
 ## SEO e privacidade
 
 - Title, description e canônica por página; Open Graph por página; `Person` na home; `hreflang` entre pt e en.
-- `/persona` tem `noindex` e fica fora do sitemap.
+- A página secreta `/02` tem `noindex` e fica fora do sitemap; `/persona` só redireciona para ela.
 - Nunca publicar telefone, endereço ou qualquer dado pessoal além de e-mail, LinkedIn e GitHub.
 - Nenhuma chave ou credencial no repositório; segredos só em variáveis de ambiente.
 

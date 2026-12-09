@@ -34,15 +34,15 @@ Linguagem de Persona (diagonais, contraste, tipografia como gráfico) com cor e 
 
 ## Estrutura do site
 
-| Rota                | Conteúdo                                                                                                                                   |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/`                 | Hero, menu, missões concluídas, missões em curso, equipamento, lore curta, recrutar                                                        |
-| `/missoes/[slug]`   | Estudo de caso: resultado em uma frase no topo, problema, decisões, stack, o que deu errado, o que aprendi, repositório, GIF ou vídeo real |
-| `/sobre`            | Lore completa, trajetória, vínculos (hackathon) e currículo em PDF                                                                         |
-| `/privacidade`      | Política curta: analytics sem cookies, nenhum dado pessoal coletado                                                                        |
-| `404`               | No tom do site, com uma fala de NPC escrita pelo João                                                                                      |
-| `/persona` (oculta) | Página secreta do Jon. Fora do sitemap, com `noindex`                                                                                      |
-| `/en/...`           | As mesmas rotas em inglês                                                                                                                  |
+| Rota              | Conteúdo                                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`               | Hero, menu, missões concluídas, missões em curso, equipamento, lore curta, recrutar                                                        |
+| `/missoes/[slug]` | Estudo de caso: resultado em uma frase no topo, problema, decisões, stack, o que deu errado, o que aprendi, repositório, GIF ou vídeo real |
+| `/sobre`          | Lore completa, trajetória, vínculos (hackathon) e currículo em PDF                                                                         |
+| `/privacidade`    | Política curta: analytics sem cookies, nenhum dado pessoal coletado                                                                        |
+| `404`             | No tom do site, com uma fala de NPC escrita pelo João                                                                                      |
+| `/02` (oculta)    | Página secreta do Jon. Fora do sitemap, com `noindex`; `/persona` redireciona para ela                                                     |
+| `/en/...`         | As mesmas rotas em inglês                                                                                                                  |
 
 ### Hero
 
@@ -73,7 +73,7 @@ Seguem o currículo.
 
 ### Página secreta
 
-Os sete segmentos cinza do rodapé levam a `/persona`. Lá: o resumo do Jon, os sete fragmentos com suas cores canônicas e o Original. Só a camada pública da lore. Uma pista no console do navegador leva até a porta.
+Os sete segmentos cinza do rodapé levam a `/02` ("Personagem · 02", depois do "Personagem · 01" do hero; a rota antiga `/persona` redireciona, para não pôr a marca da Atlus na URL). Em repouso os segmentos ficam desalinhados (o Coro) e montam no hover ou no foco. Lá: o resumo do Jon, os sete fragmentos com suas cores canônicas, o Original e, no fim, a revelação de que o azul do site é o do Arashi. Só a camada pública da lore. Uma pista no console, na voz do Meikō (responde ao que ninguém perguntou), aponta para a porta sem dar a instrução.
 
 ## Arquitetura e stack
 

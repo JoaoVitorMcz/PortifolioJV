@@ -110,7 +110,7 @@ const estados = [
 ---
 
 <BaseLayout
-	title="Persona: Jon · João Vitor"
+	title="Jon · João Vitor"
 	description="Página secreta: o Jon, personagem original do João, e os sete fragmentos."
 	noindex
 	translated={false}
@@ -118,8 +118,8 @@ const estados = [
 	<main id="conteudo" class="wrap persona">
 		<header class="topo">
 			<p class="label">Você achou a porta escondida</p>
-			<h1 aria-label="Persona: Jon">
-				<span aria-hidden="true" class="h-persona">Persona</span>
+			<h1 aria-label="Personagem 02: Jon">
+				<span aria-hidden="true" class="h-num">Personagem · 02</span>
 				<span aria-hidden="true" class="h-jon">Jon</span>
 			</h1>
 			<p class="resumo">
@@ -203,6 +203,10 @@ const estados = [
 		<section class="fim">
 			<div>
 				<p>As sete cores somadas dão branco.</p>
+				<p>
+					E o azul do resto do site é o do <span class="arashi">Arashi</span>, a
+					tempestade.
+				</p>
 				<p class="fala">“Tô de pé.”</p>
 			</div>
 			<a class="voltar" href="/">Voltar ao portfólio</a>
@@ -238,8 +242,10 @@ const estados = [
 		text-transform: uppercase;
 	}
 
-	.h-persona {
-		font-size: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+	.h-num {
+		font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+		margin-inline-end: 0.4em;
+		white-space: nowrap;
 	}
 
 	.h-jon {
@@ -441,6 +447,11 @@ const estados = [
 
 	.fim p:first-child {
 		color: #b8c4cf;
+	}
+
+	.arashi {
+		color: #4fc3f7;
+		font-weight: 700;
 	}
 
 	.fala {

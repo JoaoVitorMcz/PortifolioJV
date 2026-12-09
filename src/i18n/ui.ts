@@ -83,7 +83,9 @@ const pt = {
 	"footer.sobre": "Sobre mim",
 	"footer.privacidade": "Privacidade",
 	"footer.segredo": "Segredo",
-	"footer.pista": "Sete segmentos cinza no rodapé. Eles são uma porta.",
+	// Meikō responde ao que ninguém perguntou.
+	"footer.pista":
+		"Ninguém perguntou, mas: são sete, lá embaixo, e nenhum está na linha.",
 	"footer.idioma": "Idioma",
 	"sobre.title": "Sobre mim",
 	"sobre.description":
@@ -182,7 +184,8 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"footer.sobre": "About me",
 		"footer.privacidade": "Privacy",
 		"footer.segredo": "Secret",
-		"footer.pista": "Seven grey segments in the footer. They are a door.",
+		"footer.pista":
+			"Nobody asked, but: there are seven, down below, and none of them is in line.",
 		"footer.idioma": "Language",
 		"sobre.title": "About me",
 		"sobre.description":
