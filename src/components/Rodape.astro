@@ -78,13 +78,13 @@ const outros = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 		margin-inline-start: auto;
 		padding: 0;
 		list-style: none;
-		font-family: var(--font-mono);
 		font-size: var(--text-sm);
 	}
 
 	.links a,
 	.idioma a {
 		color: var(--color-text-muted);
+		text-decoration: none;
 		text-underline-offset: 0.2em;
 	}
 
@@ -95,10 +95,11 @@ const outros = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 	.idioma a:focus-visible,
 	.idioma a:active {
 		color: var(--color-white);
+		text-decoration: underline;
+		text-decoration-color: var(--color-sky);
 	}
 
 	.idioma {
-		font-family: var(--font-mono);
 		font-size: var(--text-sm);
 	}
 
