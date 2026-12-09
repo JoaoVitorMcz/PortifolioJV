@@ -73,7 +73,7 @@ Seguem o currículo.
 
 ### Página secreta
 
-Os sete segmentos cinza do rodapé levam a `/02` ("Personagem · 02", depois do "Personagem · 01" do hero; a rota antiga `/persona` redireciona, para não pôr a marca da Atlus na URL). Em repouso os segmentos ficam desalinhados (o Coro) e montam no hover ou no foco. Lá: o resumo do Jon, os sete fragmentos com suas cores canônicas, o Original e, no fim, a revelação de que o azul do site é o do Arashi. Só a camada pública da lore. Uma pista no console, na voz do Meikō (responde ao que ninguém perguntou), aponta para a porta sem dar a instrução.
+Os sete segmentos cinza do rodapé levam a `/02` ("Personagem · 02", depois do "Personagem · 01" do hero, que também é uma porta: no hover ou foco o 01 vira 02; a rota antiga `/persona` redireciona, para não pôr a marca da Atlus na URL). Em repouso os segmentos ficam desalinhados (o Coro) e montam no hover ou no foco. Lá: o resumo do Jon, os sete fragmentos com suas cores canônicas, o Original e, no fim, a revelação de que o azul do site é o do Arashi. Só a camada pública da lore. Uma pista no console, na voz do Meikō (responde ao que ninguém perguntou), aponta para a porta sem dar a instrução.
 
 ## Arquitetura e stack
 
