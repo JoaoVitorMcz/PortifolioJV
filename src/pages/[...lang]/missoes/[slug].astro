@@ -11,22 +11,30 @@ import { getMissoes, slugDe } from "../../../lib/missoes";
 // Só as missões concluídas têm estudo de caso; as em curso levam ao repositório.
 export async function getStaticPaths() {
 	const rotas = await Promise.all(
-		langPaths().map(async ({ params, props }) =>
-			(await getMissoes(props.lang))
-				.filter((m) => m.data.status === "concluida")
-				.map((missao) => ({
-					params: { ...params, slug: slugDe(missao) },
-					props: { ...props, missao },
-				})),
-		),
+		langPaths().map(async ({ params, props }) => {
+			const concluidas = (await getMissoes(props.lang)).filter(
+				(m) => m.data.status === "concluida",
+			);
+			return concluidas.map((missao, i) => ({
+				params: { ...params, slug: slugDe(missao) },
+				props: {
+					...props,
+					missao,
+					anterior: concluidas[i - 1],
+					proxima: concluidas[i + 1],
+				},
+			}));
+		}),
 	);
 	return rotas.flat();
 }
 
-const { missao, lang } = Astro.props;
+const { missao, anterior, proxima, lang } = Astro.props;
 const { titulo, resumo, resultado, periodo, stack, repo } = missao.data;
 const { Content } = await render(missao);
 const t = useTranslations(lang);
+const linkDe = (m: typeof missao) =>
+	getLocalizedPath(`/missoes/${slugDe(m)}/`, lang);
 ---
 
 <BaseLayout
@@ -67,6 +75,25 @@ const t = useTranslations(lang);
 		</div>
 
 		<a class="btn btn-primary repo" href={repo}>{t("missao.repo")}</a>
+
+		{
+			(anterior || proxima) && (
+				<nav class="outras" aria-label={t("missao.nav")}>
+					{anterior && (
+						<a class="anterior" href={linkDe(anterior)}>
+							<span class="label">{t("missao.prev")}</span>
+							<span class="nome">{anterior.data.titulo}</span>
+						</a>
+					)}
+					{proxima && (
+						<a class="proxima" href={linkDe(proxima)}>
+							<span class="label">{t("missao.next")}</span>
+							<span class="nome">{proxima.data.titulo}</span>
+						</a>
+					)}
+				</nav>
+			)
+		}
 	</main>
 </BaseLayout>
 
@@ -174,5 +201,71 @@ const t = useTranslations(lang);
 
 	.repo {
 		align-self: flex-start;
+		margin-left: var(--space-2);
+	}
+
+	/* Fim com caminho: anterior à esquerda, próxima à direita. */
+	.outras {
+		display: grid;
+		gap: var(--space-3);
+		padding-top: var(--space-4);
+		border-top: 1px solid var(--color-line);
+	}
+
+	@media (min-width: 48rem) {
+		.outras {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.outras .proxima {
+			grid-column: 2;
+		}
+	}
+
+	.outras a {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		padding: var(--space-3);
+		border-left: 3px solid var(--color-sky);
+		color: var(--color-white);
+		text-decoration: none;
+	}
+
+	.outras .label {
+		color: var(--color-text-muted);
+	}
+
+	.outras .anterior .label::before {
+		content: "← " / "";
+	}
+
+	.outras .proxima {
+		align-items: flex-end;
+		border-left: 0;
+		border-right: 3px solid var(--color-sky);
+		text-align: right;
+	}
+
+	.outras .proxima .label::after {
+		content: " →" / "";
+	}
+
+	.nome {
+		font-family: var(--font-display);
+		font-size: var(--text-lg);
+		font-style: italic;
+		font-weight: 900;
+		text-transform: uppercase;
+	}
+
+	.outras a:hover,
+	.outras a:focus-visible,
+	.outras a:active,
+	.outras a:hover .label,
+	.outras a:focus-visible .label,
+	.outras a:active .label {
+		background: var(--color-white);
+		color: var(--color-on-white);
 	}
 </style>

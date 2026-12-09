@@ -110,6 +110,14 @@ dd {
 	font-weight: 700;
 	text-decoration: none;
 	color: var(--color-white);
+	/* Mesma inclinação dos botões do hero: metade no celular, cheia a partir de 48rem. */
+	transform: skewX(-7deg);
+}
+
+@media (min-width: 48rem) {
+	.btn {
+		transform: skewX(-14deg);
+	}
 }
 
 .btn-primary {
