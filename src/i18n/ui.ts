@@ -35,7 +35,8 @@ const pt = {
 	"hero.kicker": "Personagem · 01",
 	"hero.class": "Dev Full Stack",
 	"hero.seeking": "Buscando estágio ou trainee",
-	"hero.meta": "Último ano de ADS · Campo Mourão (PR) · Formatura jul/2027",
+	"hero.meta": "Último ano de ADS · Formatura jul/2027",
+	"hero.local": "Campo Mourão (PR) · Disponível para Maringá (PR) e remoto",
 	"hero.ctaProjects": "Ver projetos",
 	"hero.ctaCv": "Baixar currículo (PDF)",
 	"nav.label": "Seções",
@@ -129,7 +130,9 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"hero.class": "Full Stack Dev",
 		"hero.seeking": "Looking for an internship or trainee role",
 		"hero.meta":
-			"Final year of Systems Analysis and Development · Campo Mourão, Brazil · Graduating Jul/2027",
+			"Final year of Systems Analysis and Development · Graduating Jul/2027",
+		"hero.local":
+			"Campo Mourão, Brazil · Open to Maringá (PR) and remote roles",
 		"hero.ctaProjects": "See projects",
 		"hero.ctaCv": "Download résumé (PDF)",
 		"nav.label": "Sections",
