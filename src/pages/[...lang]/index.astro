@@ -264,16 +264,20 @@ const contatos = [
 		gap: var(--space-4);
 	}
 
+	/* Caixas inclinadas como os botões do hero; respiro à esquerda para a seta. */
 	.contatos {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-3);
+		gap: var(--space-3) var(--space-4);
+		padding-left: var(--space-3);
 	}
 
 	.contatos a {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		padding: var(--space-2) var(--space-4);
+		transform: skewX(-12deg);
 		border: 3px solid var(--color-on-sky);
 		color: var(--color-on-sky);
 		text-decoration: none;
@@ -286,6 +290,28 @@ const contatos = [
 	.contatos a:active {
 		background: var(--color-on-sky);
 		color: var(--color-white);
+	}
+
+	/*
+	 * O detalhe vermelho desta tela: o triângulo do menu, aqui só no contato
+	 * apontado, focado ou clicado.
+	 */
+	.contatos a::before {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: -1.1rem;
+		display: none;
+		border-top: 0.5rem solid transparent;
+		border-bottom: 0.5rem solid transparent;
+		border-left: 0.75rem solid var(--color-red);
+		transform: translateY(-50%);
+	}
+
+	.contatos a:hover::before,
+	.contatos a:focus-visible::before,
+	.contatos a:active::before {
+		display: block;
 	}
 
 	.contatos a:hover .label,
