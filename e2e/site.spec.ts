@@ -54,6 +54,16 @@ test("porta secreta leva à página do Jon", async ({ page }) => {
 	).toBeVisible();
 });
 
+test("o 01 do hero vira 02 e também é uma porta", async ({ page }) => {
+	await page.goto("/en/");
+	const kicker = page.locator(".kicker a");
+	await expect(kicker).toHaveText(/^character · 01$/i, { useInnerText: true });
+	await kicker.focus();
+	await expect(kicker).toHaveText(/^character · 02$/i, { useInnerText: true });
+	await kicker.press("Enter");
+	await expect(page).toHaveURL(/\/02\/$/);
+});
+
 test("o endereço antigo da página secreta redireciona", async ({ page }) => {
 	await page.goto("/persona/");
 	await expect(page).toHaveURL(/\/02\/$/);
