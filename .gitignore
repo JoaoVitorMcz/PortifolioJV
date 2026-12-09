@@ -24,3 +24,7 @@ npm-debug.log*
 
 # Relatórios do Lighthouse CI
 .lighthouseci/
+
+# Playwright
+test-results/
+playwright-report/
