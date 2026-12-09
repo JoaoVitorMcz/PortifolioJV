@@ -55,7 +55,7 @@ const coro = [
 	<!-- Porta secreta: os sete segmentos da lâmina partida do Jon. -->
 	<a
 		class="porta"
-		href="/persona/"
+		href="/02/"
 		aria-label={t("footer.segredo")}
 		data-pista={t("footer.pista")}
 	>
@@ -68,9 +68,9 @@ const coro = [
 </footer>
 
 <script>
-	// Pista para quem abre o console: leva até a porta secreta.
-	const porta = document.querySelector<HTMLElement>(".porta");
-	if (porta?.dataset.pista && !location.pathname.startsWith("/persona")) {
+	// Pista para quem abre o console, na voz do Meikō. Não aparece na própria página secreta.
+	const porta = document.querySelector<HTMLAnchorElement>(".porta");
+	if (porta?.dataset.pista && location.pathname !== porta.pathname) {
 		console.info(
 			`%c${porta.dataset.pista}`,
 			"color: #4FC3F7; font: italic 700 14px sans-serif",

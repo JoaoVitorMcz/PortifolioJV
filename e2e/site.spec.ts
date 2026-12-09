@@ -48,8 +48,13 @@ test("troca de idioma mantém a página", async ({ page }) => {
 test("porta secreta leva à página do Jon", async ({ page }) => {
 	await page.goto("/");
 	await page.getByRole("link", { name: "Segredo" }).click();
-	await expect(page).toHaveURL(/\/persona\/$/);
+	await expect(page).toHaveURL(/\/02\/$/);
 	await expect(
-		page.getByRole("heading", { level: 1, name: "Persona: Jon" }),
+		page.getByRole("heading", { level: 1, name: "Personagem 02: Jon" }),
 	).toBeVisible();
+});
+
+test("o endereço antigo da página secreta redireciona", async ({ page }) => {
+	await page.goto("/persona/");
+	await expect(page).toHaveURL(/\/02\/$/);
 });
