@@ -14,6 +14,17 @@ interface Props {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const outros = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
+
+// O Coro: cada segmento fora de linha do seu jeito (deslocamento em px, giro em graus).
+const coro = [
+	[-3, -12],
+	[2, 8],
+	[-5, 0],
+	[0, -20],
+	[4, 10],
+	[-2, 25],
+	[5, -6],
+];
 ---
 
 <footer class="wrap rodape">
@@ -48,7 +59,11 @@ const outros = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 		aria-label={t("footer.segredo")}
 		data-pista={t("footer.pista")}
 	>
-		{Array.from({ length: 7 }, () => <span aria-hidden="true" />)}
+		{
+			coro.map(([y, r], i) => (
+				<span aria-hidden="true" style={`--y: ${y}px; --r: ${r}deg; --i: ${i}`} />
+			))
+		}
 	</a>
 </footer>
 
@@ -112,15 +127,37 @@ const outros = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 		padding: var(--space-2) var(--space-1);
 	}
 
+	/*
+	 * A lâmina como fechadura. Em repouso é o Coro: os sete brigam, cada
+	 * segmento fora de linha. Hover, foco ou clique monta a lâmina, e só
+	 * montada ela acende (o azul espera o alinhamento terminar).
+	 */
 	.porta span {
 		width: 10px;
 		height: 3px;
 		background: var(--color-segmento);
+		transform: translateY(var(--y)) rotate(var(--r));
 	}
 
 	.porta:hover span,
 	.porta:focus-visible span,
 	.porta:active span {
 		background: var(--color-sky);
+		transform: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.porta span {
+			transition:
+				transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+				background-color 0.15s;
+		}
+
+		/* Montando, em cascata; o azul só depois do último segmento. */
+		.porta:hover span,
+		.porta:focus-visible span,
+		.porta:active span {
+			transition-delay: calc(var(--i) * 30ms), 0.4s;
+		}
 	}
 </style>
