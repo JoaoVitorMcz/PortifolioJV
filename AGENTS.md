@@ -21,6 +21,7 @@ npm run format   # Biome com correção
 npm run check    # astro check (tipos)
 npm run build    # build estático em dist/
 npm run ci       # o mesmo que o CI roda
+npm run test:e2e # Playwright no build (rode o build antes; usa o Chrome instalado)
 ```
 
 ## Como o site roda
