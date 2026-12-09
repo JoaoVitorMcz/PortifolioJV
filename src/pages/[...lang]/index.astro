@@ -6,7 +6,7 @@ import { CV_PATH, EQUIPAMENTO, PERSON, personJsonLd } from "../../consts";
 import { getLocalizedPath, langPaths, useTranslations } from "../../i18n/utils";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { estaParada, ultimoCommit } from "../../lib/github";
-import { getMissoes } from "../../lib/missoes";
+import { getMissoes, temPlaceholder } from "../../lib/missoes";
 
 export const getStaticPaths = langPaths;
 
@@ -19,20 +19,18 @@ const jsonLd = personJsonLd(
 
 const missoes = await getMissoes(lang);
 const concluidas = missoes.filter((m) => m.data.status === "concluida");
-// Última atividade vinda do GitHub no build. Missão parada há mais de
-// DIAS_SEM_COMMIT sai da lista; no máximo duas em curso.
-const emCurso = (
-	await Promise.all(
-		missoes
-			.filter((m) => m.data.status === "em-curso")
-			.map(async (missao) => ({
-				missao,
-				ultimoCommit: await ultimoCommit(missao.data.repo),
-			})),
-	)
-)
-	.filter(({ ultimoCommit }) => !estaParada(ultimoCommit))
-	.slice(0, 2);
+// Missão em curso só entra pronta: com texto entre colchetes, fica de fora.
+// A última atividade vem do GitHub no build; parada há mais de
+// DIAS_SEM_COMMIT, aparece como "Pausada". No máximo duas.
+const emCurso = await Promise.all(
+	missoes
+		.filter((m) => m.data.status === "em-curso" && !temPlaceholder(m))
+		.slice(0, 2)
+		.map(async (missao) => {
+			const data = await ultimoCommit(missao.data.repo);
+			return { missao, ultimoCommit: data, pausada: estaParada(data) };
+		}),
+);
 
 const contatos = [
 	{
@@ -75,12 +73,13 @@ const contatos = [
 						<h2 class="em-curso-titulo" id="em-curso">{t("missoes.active")}</h2>
 						<ul class="em-curso" role="list">
 						{
-							emCurso.map(({ missao, ultimoCommit }) => (
+							emCurso.map(({ missao, ultimoCommit, pausada }) => (
 								<li>
 									<MissaoEmCurso
 										missao={missao}
 										lang={lang}
 										ultimoCommit={ultimoCommit}
+								pausada={pausada}
 									/>
 								</li>
 							))

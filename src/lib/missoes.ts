@@ -9,6 +9,17 @@ export function slugDe(missao: Missao): string {
 }
 
 /**
+ * Ainda tem texto do João por escrever? Um trecho `[entre colchetes]` no
+ * resumo ou nas etapas tira a missão em curso do site até ser preenchido.
+ */
+export function temPlaceholder(missao: Missao): boolean {
+	const { resumo, etapas } = missao.data;
+	return [resumo, ...Object.values(etapas ?? {})].some((texto) =>
+		/\[[^\]]+\]/.test(texto),
+	);
+}
+
+/**
  * Missões de um idioma, em ordem. O português fica na raiz da coleção e as
  * traduções em uma pasta com o código do idioma (`src/content/missoes/en/`).
  */

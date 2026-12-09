@@ -9,9 +9,11 @@ interface Props {
 	lang: Lang;
 	/** Data do último commit, vinda do GitHub no build. */
 	ultimoCommit?: Date | null;
+	/** Sem commit há mais de DIAS_SEM_COMMIT: aparece como "Pausada". */
+	pausada?: boolean;
 }
 
-const { missao, lang, ultimoCommit } = Astro.props;
+const { missao, lang, ultimoCommit, pausada = false } = Astro.props;
 const { titulo, resumo, stack, repo, etapas } = missao.data;
 const t = useTranslations(lang);
 const id = `missao-${slugDe(missao)}`;
@@ -22,10 +24,10 @@ const dataFormatada =
 	);
 ---
 
-<article class="missao" aria-labelledby={id}>
+<article class:list={["missao", { pausada }]} aria-labelledby={id}>
 	<p class="label tag">
 		<span class="segmento" aria-hidden="true"></span>
-		{t("missoes.activeTag")}
+		{t(pausada ? "missoes.pausedTag" : "missoes.activeTag")}
 	</p>
 	<h3 id={id}>{titulo}</h3>
 	<p>{resumo}</p>
@@ -95,6 +97,19 @@ const dataFormatada =
 		position: absolute;
 		inset: 0 50% 0 0;
 		background: var(--color-sky);
+	}
+
+	/* Pausada: o segmento apaga e a borda perde o azul. */
+	.pausada {
+		border-left-color: var(--color-segmento);
+	}
+
+	.pausada .tag {
+		color: var(--color-text-muted);
+	}
+
+	.pausada .segmento::before {
+		content: none;
 	}
 
 	h3 {
