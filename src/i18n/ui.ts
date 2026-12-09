@@ -32,7 +32,7 @@ const pt = {
 	"seo.jobTitle": "Desenvolvedor full stack",
 	"a11y.skip": "Pular para o conteúdo",
 	"a11y.newTab": "(abre em nova aba)",
-	"hero.kicker": "Personagem · 01",
+	"hero.kicker": "Personagem",
 	"hero.class": "Dev Full Stack",
 	"hero.seeking": "Buscando estágio ou trainee",
 	"hero.meta": "Último ano de ADS · Formatura jul/2027",
@@ -131,7 +131,7 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 		"seo.jobTitle": "Full stack developer",
 		"a11y.skip": "Skip to content",
 		"a11y.newTab": "(opens in a new tab)",
-		"hero.kicker": "Character · 01",
+		"hero.kicker": "Character",
 		"hero.class": "Full Stack Dev",
 		"hero.seeking": "Looking for an internship or trainee role",
 		"hero.meta":
