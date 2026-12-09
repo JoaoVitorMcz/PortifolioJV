@@ -33,7 +33,7 @@ const menu = [
 		<!-- Nome em blocos: leitores de tela ouvem só o aria-label. -->
 		<h1 class="nome" aria-label={PERSON.name}>
 			<span class="linha" aria-hidden="true">
-				<span class="b b-branco t-xl" style="--rot: -3deg">J</span>
+				<span class="b b-branco b-j t-xl" style="--rot: -3deg">J</span>
 				<span class="b t-md">O</span>
 				<span class="b b-azul t-lg" style="--rot: 2deg">Ã</span>
 				<span class="b t-xl">O</span>
@@ -52,7 +52,10 @@ const menu = [
 			<span class="tag tag-cheia">{t("hero.class")}</span>
 			<span class="tag tag-contorno">{t("hero.seeking")}</span>
 		</p>
-		<p class="meta">{t("hero.meta")}</p>
+		<p class="meta">
+			<span>{t("hero.meta")}</span>
+			<span>{t("hero.local")}</span>
+		</p>
 		<div class="ctas">
 			<a class="cta cta-primaria" href="#missoes">{t("hero.ctaProjects")}</a>
 			<a class="cta" href={CV_PATH[Astro.props.lang]} download>{t("hero.ctaCv")}</a>
@@ -133,7 +136,9 @@ const menu = [
 		--skew: -10deg;
 		display: grid;
 		gap: var(--space-5);
-		padding-block: var(--space-section) calc(var(--space-section) / 2);
+		/* Topo enxuto: em notebook (1366×607) os botões ficam acima da dobra. */
+		padding-block: clamp(1.5rem, 0.5rem + 3vw, 3.5rem)
+			calc(var(--space-section) / 2);
 	}
 
 	@media (min-width: 48rem) {
@@ -195,15 +200,15 @@ const menu = [
 	}
 
 	.t-xl {
-		font-size: clamp(3.75rem, 2.6rem + 5vw, 7.25rem);
+		font-size: clamp(3.75rem, 2.4rem + 4vw, 6rem);
 	}
 
 	.t-lg {
-		font-size: clamp(3.25rem, 2.3rem + 4.3vw, 6.25rem);
+		font-size: clamp(3.25rem, 2.1rem + 3.4vw, 5.25rem);
 	}
 
 	.t-md {
-		font-size: clamp(2.75rem, 1.9rem + 3.6vw, 5.5rem);
+		font-size: clamp(2.75rem, 1.8rem + 2.85vw, 4.5rem);
 	}
 
 	.t-sm {
@@ -218,6 +223,11 @@ const menu = [
 		line-height: 1;
 		transform: skewX(calc(var(--skew) * var(--k)))
 			rotate(calc(var(--rot, 0deg) * var(--k)));
+	}
+
+	/* O gancho do J itálico passava da borda esquerda do bloco. */
+	.b-j {
+		padding-left: 0.3em;
 	}
 
 	.b-branco {
@@ -274,10 +284,12 @@ const menu = [
 		font-weight: 700;
 	}
 
+	/* Duas linhas: estudo e formatura; cidade e disponibilidade. */
 	.meta {
+		display: flex;
+		flex-direction: column;
 		padding-left: var(--space-2);
 		color: var(--color-text-muted);
-		max-width: 44ch;
 	}
 
 	/* Botões inclinados: hover, foco e clique iguais. */
