@@ -66,9 +66,10 @@ Todo termo de RPG vem com o termo comum.
 Seguem o currículo.
 
 - **Concluídas, em destaque:** PC Forge (o projeto principal) e Task Manager API.
-- **Em curso, no máximo duas, menores e sem GIF:** DiskDoctor e BattleForge. Rótulo "Missão ativa" ou "Em curso", marcador de segmento aceso pela metade, etapas concretas ("Feito · Agora · Próximo") e sempre o link do repositório.
+- **Em curso, no máximo duas, menores e sem GIF:** DiskDoctor e BattleForge. Rótulo "Em curso", marcador de segmento aceso pela metade, etapas concretas ("Feito · Agora · Próximo") e sempre o link do repositório.
+- **Missão em curso só entra pronta:** com qualquer texto `[entre colchetes]` no resumo ou nas etapas, ela não é publicada. Sem nenhuma pronta, a seção "Em curso" some da home.
 - Quando o BattleForge ficar pronto, ele sobe para as concluídas.
-- No marco 5, a data do último commit vem da API do GitHub no build, com rebuild diário. Missão sem commit há mais de 60 dias sai de "Em curso" automaticamente.
+- A data do último commit vem da API do GitHub no build, com rebuild diário. Missão sem commit há mais de 60 dias continua na lista, com o rótulo "Pausada" e o segmento apagado, para não contradizer o currículo.
 
 ### Página secreta
 
