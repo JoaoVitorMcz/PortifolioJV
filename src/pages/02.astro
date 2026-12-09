@@ -119,7 +119,7 @@ const estados = [
 		<header class="topo">
 			<p class="label">Você achou a porta escondida</p>
 			<h1 aria-label="Personagem 02: Jon">
-				<span aria-hidden="true" class="h-num">Personagem · 02</span>
+				<span aria-hidden="true" class="label h-num">Personagem · 02</span>
 				<span aria-hidden="true" class="h-jon">Jon</span>
 			</h1>
 			<p class="resumo">
@@ -232,10 +232,11 @@ const estados = [
 		color: var(--color-text-muted);
 	}
 
+	/* Só "JON" em destaque; o número vem como kicker, igual ao do hero. */
 	h1 {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
+		flex-direction: column;
+		align-items: flex-start;
 		gap: var(--space-3);
 		font-weight: 900;
 		line-height: 0.9;
@@ -243,9 +244,8 @@ const estados = [
 	}
 
 	.h-num {
-		font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
-		margin-inline-end: 0.4em;
-		white-space: nowrap;
+		color: var(--color-sky);
+		font-style: normal;
 	}
 
 	.h-jon {
@@ -297,7 +297,6 @@ const estados = [
 		grid-template-columns: 0.5rem minmax(0, 1fr);
 		align-items: center;
 		gap: var(--space-2) var(--space-4);
-		margin-left: calc(var(--i) * clamp(0px, 1.5vw, 1.75rem));
 		padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4);
 		background: #10161d;
 		clip-path: polygon(0 0, 100% 0, 98.5% 100%, 0 100%);
@@ -308,6 +307,13 @@ const estados = [
 		align-self: stretch;
 		min-height: 3.5rem;
 		background: var(--cor);
+	}
+
+	/* A escada só quando sobra largura. */
+	@media (min-width: 48rem) {
+		.frag {
+			margin-left: calc(var(--i) * clamp(0px, 1.5vw, 1.75rem));
+		}
 	}
 
 	.quem {
@@ -480,14 +486,17 @@ const estados = [
 
 	/*
 	 * A porta secreta acende a Lichtenberg: pálida enquanto o Coro pisca,
-	 * branca quando a lâmina assenta no Original.
+	 * branca quando a lâmina assenta no Original. No celular o raio passa
+	 * por trás do texto, então fica apagado como no resto do site.
 	 */
-	:global(html .lichtenberg[class]) {
-		--lichtenberg-brilho: 0.3;
-		color: #fff;
+	@media (min-width: 48rem) {
+		:global(html .lichtenberg[class]) {
+			--lichtenberg-brilho: 0.3;
+			color: #fff;
+		}
 	}
 
-	@media (prefers-reduced-motion: no-preference) {
+	@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
 		:global(html .lichtenberg[class]) {
 			animation: acende 5.54s ease-out both;
 		}
