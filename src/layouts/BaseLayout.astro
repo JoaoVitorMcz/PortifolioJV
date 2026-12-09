@@ -33,6 +33,10 @@ const {
 	translated = true,
 } = Astro.props;
 
+// Vercel Web Analytics: sem cookies. O script só existe nos deploys da Vercel;
+// fora dela (dev, preview local, Lighthouse no CI) ele daria 404.
+const analytics = process.env.VERCEL === "1";
+
 const site = Astro.site;
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(OG_IMAGE.path, site);
@@ -103,6 +107,7 @@ const xDefault = new URL(
 		<Font cssVariable="--font-jost" preload />
 		<Font cssVariable="--font-archivo" preload={[{ style: "normal" }]} />
 		<Font cssVariable="--font-plex-mono" />
+		{analytics && <script is:inline defer src="/_vercel/insights/script.js" />}
 	</head>
 	<body>
 		<a class="skip-link" href="#conteudo">{t("a11y.skip")}</a>
