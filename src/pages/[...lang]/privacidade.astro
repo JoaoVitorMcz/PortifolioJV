@@ -6,7 +6,6 @@ import PaginaSimples from "../../layouts/PaginaSimples.astro";
 export const getStaticPaths = langPaths;
 
 const t = useTranslations(Astro.props.lang);
-// TODO(#20): quando o analytics sem cookies entrar, dizer aqui qual é e o que ele mede.
 ---
 
 <PaginaSimples
@@ -16,6 +15,7 @@ const t = useTranslations(Astro.props.lang);
 >
 	<p>{t("privacidade.p1")}</p>
 	<p>{t("privacidade.p2")}</p>
+	<p>{t("privacidade.analytics")}</p>
 	<p>{t("privacidade.p3")}</p>
 	<p>
 		{t("privacidade.contact")}{" "}

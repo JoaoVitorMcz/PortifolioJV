@@ -28,3 +28,12 @@ jobs:
         env:
           # Data do último commit das missões (API do GitHub) sem limite apertado.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Lighthouse (meta 95+ nas quatro categorias)
+        run: npx -y @lhci/cli@0.15.1 autorun
+      - name: Relatórios do Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: .lighthouseci/relatorios
+          if-no-files-found: ignore

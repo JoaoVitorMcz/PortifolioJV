@@ -100,6 +100,8 @@ const pt = {
 		"Este site não usa cookies, não tem formulário e não coleta dados pessoais de quem o visita.",
 	"privacidade.p2":
 		"As fontes são servidas pelo próprio site, sem serviços de terceiros. A hospedagem é da Vercel, que registra dados técnicos de acesso, como o endereço IP, para entregar as páginas e proteger o servidor.",
+	"privacidade.analytics":
+		"Para saber quantas pessoas visitam o site, uso o Vercel Web Analytics. Ele não usa cookies e não identifica quem visita: conta páginas vistas de forma agregada, com a página, o país, o navegador e de onde veio o acesso.",
 	"privacidade.p3":
 		"Os links para LinkedIn e GitHub levam a sites com políticas de privacidade próprias.",
 	"privacidade.contact": "Dúvidas sobre privacidade:",
@@ -191,6 +193,8 @@ export const ui: Record<Lang, Record<keyof typeof pt, string>> = {
 			"This site uses no cookies, has no forms and collects no personal data from visitors.",
 		"privacidade.p2":
 			"Fonts are served by the site itself, with no third-party services. Hosting is by Vercel, which logs technical access data, such as the IP address, to deliver pages and protect the server.",
+		"privacidade.analytics":
+			"To know how many people visit the site, I use Vercel Web Analytics. It uses no cookies and does not identify visitors: it counts page views in aggregate, with the page, country, browser and where the visit came from.",
 		"privacidade.p3":
 			"The LinkedIn and GitHub links lead to sites with their own privacy policies.",
 		"privacidade.contact": "Privacy questions:",
