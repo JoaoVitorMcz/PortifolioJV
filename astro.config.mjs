@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 
 // URL de produção na Vercel. Com domínio próprio, troque só aqui.
-const SITE = "https://portifolio-jv-kappa.vercel.app";
+const SITE = "https://joaovitormcz.vercel.app";
 
 export default defineConfig({
 	site: SITE,
