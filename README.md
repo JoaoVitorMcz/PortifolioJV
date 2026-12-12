@@ -1,4 +1,4 @@
-# PortifolioJV
+# portfolio-jv
 
 Portfólio de **João Vitor Menezes Cortez**, dev full stack (TypeScript, Node.js, React). Uma ficha de personagem na linguagem visual de Persona, feita em Astro.
 
