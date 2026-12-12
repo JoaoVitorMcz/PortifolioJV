@@ -68,3 +68,23 @@ test("o endereço antigo da página secreta redireciona", async ({ page }) => {
 	await page.goto("/persona/");
 	await expect(page).toHaveURL(/\/02\/$/);
 });
+
+for (const largura of [375, 768, 1228, 1440]) {
+	test(`hover no menu não mexe no layout (${largura}px)`, async ({ page }) => {
+		await page.setViewportSize({ width: largura, height: 800 });
+		await page.goto("/");
+		const caixa = () =>
+			page.evaluate(() => {
+				const r = (s: string) =>
+					(({ x, y, width, height }) => ({ x, y: y + scrollY, width, height }))(
+						document.querySelector(s)?.getBoundingClientRect() ?? new DOMRect(),
+					);
+				return { menu: r(".menu"), hero: r(".hero") };
+			});
+		const antes = await caixa();
+		for (const link of await page.locator(".menu a").all()) {
+			await link.hover();
+			expect(await caixa()).toEqual(antes);
+		}
+	});
+}
